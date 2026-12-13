@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin &amp; Cindy — 60-Table Banquet Seating Chart &amp; Floor Plan</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f4f0e8;
+      --border: #e5dec9;
+      --border-strong: #cfc5b6;
+      --text: #222624;
+      --muted: #6c6a63;
+      --sage: #4a6b5d;
+      --sage-dark: #355044;
+      --sage-soft: #e8efe9;
+      --gold: #b88b4a;
+      --gold-soft: #fbf5e8;
+      --rose: #b85d6f;
+      --rose-soft: #fdf1f3;
+      --sky: #3d7599;
+      --sky-soft: #eff6fb;
+      --danger: #b54747;
+      --danger-soft: #fdeeee;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .editable-inline {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: text;
+    }
+
+    .editable-inline:hover,
+    .editable-inline:focus {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .brand-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .stat-pill span {
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .mode-btn.active {
+      background: var(--sage);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #78561e;
+      border: 1px solid #dfc594;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-gold:hover {
+      background: #f5e8ce;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Unassigned Guest Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 76px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--sage-dark);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--sage);
+    }
+
+    .add-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .unassigned-list {
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 3px;
+      min-height: 90px;
+      border: 2px dashed transparent;
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .unassigned-list.drag-over {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    /* Guest Chip */
+    .guest-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: grab;
+      user-select: none;
+      font-size: 0.84rem;
+    }
+
+    .guest-chip:hover {
+      border-color: var(--sage);
+      background: #fcfdfb;
+    }
+
+    .guest-chip:active {
+      cursor: grabbing;
+    }
+
+    .guest-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .guest-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .circle-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.68rem;
+    }
+
+    .c-vip { background: var(--gold-soft); color: #78561e; }
+    .c-bride { background: var(--rose-soft); color: #8c3445; }
+    .c-groom { background: var(--sky-soft); color: #2b5b7a; }
+    .c-parents { background: var(--sage-soft); color: var(--sage-dark); }
+    .c-friends { background: #f2eef8; color: #543e7a; }
+
+    .chip-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      border-radius: 4px;
+    }
+
+    .chip-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    /* Right Banquet Floor Panel */
+    .banquet-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .stage-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stage-banner:empty {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .stage-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .landmark-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .landmark-box:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .landmark-label-input {
+      width: 100%;
+      text-align: center;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+
+    .landmark-title-input {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-top: 2px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    .landmark-label-input:hover,
+    .landmark-label-input:focus,
+    .landmark-title-input:hover,
+    .landmark-title-input:focus {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    /* Interactive Floor Plan Canvas */
+    .floorplan-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .floorplan-wrap.active {
+      display: flex;
+    }
+
+    .floorplan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .floorplan-canvas-scroll {
+      width: 100%;
+      overflow: auto;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: #fcfbf8;
+    }
+
+    .floorplan-canvas {
+      position: relative;
+      width: 1280px;
+      height: 820px;
+      background-image: radial-gradient(circle, #dcd4c6 1px, transparent 1px);
+      background-size: 24px 24px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .fp-zone {
+      position: absolute;
+      border-radius: 12px;
+      border: 2px solid #8ea398;
+      background: #e8efe9;
+      color: #2d443a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 8px;
+      cursor: grab;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .fp-zone:active {
+      cursor: grabbing;
+      z-index: 25;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .fp-zone.selected {
+      outline: 3px solid var(--sage);
+      outline-offset: 2px;
+      z-index: 20;
+    }
+
+    .fp-zone-sub {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .fp-zone-title {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    .fp-table-node {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--sage);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: grab;
+      padding: 4px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .fp-table-node:hover {
+      transform: scale(1.06);
+      z-index: 15;
+    }
+
+    .fp-table-node:active {
+      cursor: grabbing;
+      z-index: 25;
+    }
+
+    .fp-table-node.full {
+      background: var(--sage-soft);
+      border-color: var(--sage-dark);
+    }
+
+    .fp-table-node.over {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .fp-table-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--sage-dark);
+      line-height: 1;
+    }
+
+    .fp-table-count {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fp-table-sub {
+      font-size: 0.54rem;
+      color: var(--muted);
+      max-width: 58px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .zone-inspector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .color-swatch-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+      padding: 0;
+    }
+
+    /* Section Tabs (Groups of 10 Tables) */
+    .tabs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--sage);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--sage);
+      color: #ffffff;
+      border-color: var(--sage);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* 10-Table Grid */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .table-card.drag-over {
+      border-color: var(--sage);
+      background: #f5f9f6;
+      box-shadow: 0 0 0 3px rgba(74, 107, 93, 0.15);
+    }
+
+    .table-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .table-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .round-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 2px solid var(--sage);
+      color: var(--sage-dark);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .table-label-input {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 4px;
+      padding: 2px 4px;
+      width: 100%;
+    }
+
+    .table-label-input:hover,
+    .table-label-input:focus {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+      outline: none;
+    }
+
+    .seat-counter {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .seat-counter.full {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+    }
+
+    .seat-counter.over {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .seat-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .seat-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .seat-dot.filled {
+      background: var(--sage);
+    }
+
+    .seat-dot.overflow {
+      background: var(--danger);
+    }
+
+    .table-guests {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 76px;
+    }
+
+    .empty-slot-hint {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Day-Of Guest Lookup View */
+    .lookup-container {
+      max-width: 640px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .lookup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .lookup-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--sage-dark);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .lookup-sub {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .lookup-search {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .lookup-search:focus {
+      outline: none;
+      border-color: var(--sage);
+    }
+
+    .lookup-results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-ticket {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--sage);
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .result-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .result-table-badge {
+      background: var(--sage);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .result-mates {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 30, 28, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--sage-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #222624;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 id="event-couple" class="editable-inline" contenteditable="true" spellcheck="false" title="Click to edit couple names">Kevin &amp; Cindy</h1>
+        <span class="brand-meta">
+          <span id="event-date" class="editable-inline" contenteditable="true" spellcheck="false" title="Click to edit date">January 9, 2027</span>
+          &bull;
+          <span id="event-venue" class="editable-inline" contenteditable="true" spellcheck="false" title="Click to edit venue name">Grand Banquet Ballroom (60 Tables)</span>
+        </span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">Total Guests: <span id="stat-total">0</span></div>
+        <div class="stat-pill">Seated: <span id="stat-seated">0</span></div>
+        <div class="stat-pill">Open Seats: <span id="stat-open">600</span> / 600</div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-switch">
+          <button type="button" id="btn-mode-planner" class="mode-btn active">Tables Grid</button>
+          <button type="button" id="btn-mode-floorplan" class="mode-btn">Floor Plan Map</button>
+          <button type="button" id="btn-mode-lookup" class="mode-btn">Day-Of Lookup</button>
+        </div>
+        <button type="button" id="btn-load-sample" class="btn-gold">Load Sample</button>
+        <button type="button" id="btn-import-csv" class="btn-secondary">Import CSV</button>
+        <button type="button" id="btn-export-csv" class="btn-secondary">Export CSV</button>
+        <button type="button" id="btn-share-link" class="btn-primary">Share Link</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ORGANIZER WORKSPACE -->
+  <main id="planner-view" class="workspace">
+    <!-- Left Sidebar: Unassigned Guests -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Unassigned (<span id="unassigned-count">0</span>)</h2>
+        <button type="button" id="btn-bulk-open" class="btn-secondary" style="padding: 4px 9px; font-size: 0.76rem;">+ Bulk Paste</button>
+      </div>
+
+      <form id="quick-add-form" class="add-box">
+        <input type="text" id="new-guest-name" class="input-field" placeholder="Guest full name..." required />
+        <div class="add-row">
+          <select id="new-guest-circle" class="input-field" style="flex: 1;">
+            <option value="VIP / Elders">VIP / Elders</option>
+            <option value="Bride's Family" selected>Bride's Family</option>
+            <option value="Groom's Family">Groom's Family</option>
+            <option value="Parents' Guests">Parents' Guests</option>
+            <option value="Wedding Party">Wedding Party</option>
+            <option value="Friends">Friends</option>
+          </select>
+          <button type="submit" class="btn-primary">Add</button>
+        </div>
+        <input type="text" id="new-guest-note" class="input-field" placeholder="Optional note (e.g., Near stage, Aisle)..." />
+      </form>
+
+      <input type="text" id="unassigned-search" class="input-field" style="margin-bottom: 8px;" placeholder="Filter unassigned guests..." />
+
+      <div id="unassigned-list" class="unassigned-list" title="Drag guests here to unseat them">
+        <!-- Unassigned guest chips rendered here -->
+      </div>
+    </aside>
+
+    <!-- Main Banquet Floor -->
+    <section class="banquet-panel">
+      <!-- Editable Top Landmarks (Hidden when empty; add custom zones on Floor Plan Map) -->
+      <div id="top-landmarks-bar" class="stage-banner">
+        <!-- Rendered dynamically from state.landmarks -->
+      </div>
+
+      <!-- VIEW A: 10-Table Section Tabs & Cards -->
+      <div id="tables-section-view" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="tabs-toolbar">
+          <div id="section-tabs" class="section-tabs">
+            <button type="button" class="tab-btn active" data-range="1-10">Tables 1–10</button>
+            <button type="button" class="tab-btn" data-range="11-20">Tables 11–20</button>
+            <button type="button" class="tab-btn" data-range="21-30">Tables 21–30</button>
+            <button type="button" class="tab-btn" data-range="31-40">Tables 31–40</button>
+            <button type="button" class="tab-btn" data-range="41-50">Tables 41–50</button>
+            <button type="button" class="tab-btn" data-range="51-60">Tables 51–60</button>
+            <button type="button" class="tab-btn" data-range="open">Has Open Seats</button>
+          </div>
+
+          <div class="filter-controls">
+            <input type="text" id="table-jump-input" class="input-field" style="width: 185px; padding: 6px 10px;" placeholder="Search guest or table #..." />
+            <button type="button" id="btn-clear-all" class="btn-secondary" style="padding: 6px 10px; font-size: 0.76rem; color: var(--danger);">Clear All</button>
+          </div>
+        </div>
+
+        <div id="tables-grid" class="tables-grid">
+          <!-- 10 Round Tables rendered here -->
+        </div>
+      </div>
+
+      <!-- VIEW B: Interactive Drag-and-Drop Floor Plan Editor -->
+      <div id="floorplan-section-view" class="floorplan-wrap">
+        <div class="floorplan-toolbar">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" id="btn-add-zone" class="btn-primary">+ Add Custom Zone / Bar</button>
+            <button type="button" id="btn-auto-layout" class="btn-secondary">Auto-Grid 60 Tables</button>
+            <span style="font-size: 0.78rem; color: var(--muted);">Drag any zone or table to position &bull; Click a zone to rename, resize, or recolor</span>
+          </div>
+          <select id="fp-preset-zone" class="input-field" style="width: auto; padding: 6px 10px; font-size: 0.78rem;">
+            <option value="">+ Quick Add Preset...</option>
+            <option value="Photo Booth|Entertainment">Photo Booth</option>
+            <option value="Cake &amp; Dessert Table|Reception">Cake &amp; Dessert Table</option>
+            <option value="Tea Ceremony Corner|Tradition">Tea Ceremony Corner</option>
+            <option value="Gift &amp; Red Envelope Table|Welcome">Gift &amp; Red Envelope Table</option>
+            <option value="Cocktail Lounge|Drinks">Cocktail Lounge</option>
+            <option value="Main Entrance|Doors">Main Entrance</option>
+          </select>
+        </div>
+
+        <!-- Selected Zone Inspector Bar -->
+        <div id="zone-inspector" class="zone-inspector" style="display: none;">
+          <input type="text" id="zone-edit-sub" class="input-field" style="width: 120px; padding: 5px 8px; font-size: 0.78rem;" placeholder="Tag (e.g. Bar)" />
+          <input type="text" id="zone-edit-title" class="input-field" style="width: 190px; padding: 5px 8px; font-size: 0.82rem; font-weight: 600;" placeholder="Zone Name" />
+          <label style="font-size: 0.74rem; color: var(--muted); display: flex; align-items: center; gap: 4px;">
+            W: <input type="number" id="zone-edit-w" class="input-field" style="width: 64px; padding: 4px 6px; font-size: 0.78rem;" min="80" max="600" step="10" />
+          </label>
+          <label style="font-size: 0.74rem; color: var(--muted); display: flex; align-items: center; gap: 4px;">
+            H: <input type="number" id="zone-edit-h" class="input-field" style="width: 64px; padding: 4px 6px; font-size: 0.78rem;" min="44" max="400" step="10" />
+          </label>
+          <div class="color-swatch-row" id="zone-color-swatches">
+            <button type="button" class="color-swatch" data-bg="#fbf5e8" data-border="#dfc594" data-fg="#78561e" style="background: #fbf5e8;" title="Champagne Gold"></button>
+            <button type="button" class="color-swatch" data-bg="#e8efe9" data-border="#8ea398" data-fg="#2d443a" style="background: #e8efe9;" title="Sage Green"></button>
+            <button type="button" class="color-swatch" data-bg="#fdf1f3" data-border="#e6b4be" data-fg="#8c3445" style="background: #fdf1f3;" title="Blush Rose"></button>
+            <button type="button" class="color-swatch" data-bg="#eff6fb" data-border="#a8cce3" data-fg="#2b5b7a" style="background: #eff6fb;" title="Cerulean Blue"></button>
+            <button type="button" class="color-swatch" data-bg="#f4f0e8" data-border="#cfc5b6" data-fg="#222624" style="background: #f4f0e8;" title="Warm Stone"></button>
+          </div>
+          <button type="button" id="btn-delete-zone" class="btn-secondary" style="padding: 5px 10px; font-size: 0.76rem; color: var(--danger); margin-left: auto;">Delete Zone</button>
+        </div>
+
+        <div class="floorplan-canvas-scroll">
+          <div id="floorplan-canvas" class="floorplan-canvas">
+            <!-- Custom Landmarks & 60 Draggable Round Tables rendered here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DAY-OF GUEST LOOKUP VIEW -->
+  <section id="lookup-view" class="lookup-container">
+    <div class="lookup-card">
+      <h2 id="lookup-couple-heading">Kevin &amp; Cindy</h2>
+      <p id="lookup-sub-heading" class="lookup-sub">January 9, 2027 &bull; Type your name below to find your banquet table</p>
+      <input type="text" id="lookup-search-input" class="lookup-search" placeholder="Enter your first or last name..." autocomplete="off" />
+      <div id="lookup-results" class="lookup-results">
+        <p style="text-align: center; color: var(--muted); font-size: 0.88rem; padding: 12px 0;">
+          Start typing your name to see your table number and tablemates.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Edit / Assign Guest Modal -->
+  <div id="guest-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Edit &amp; Assign Seat</h3>
+      <div>
+        <label style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">Guest Name</label>
+        <input type="text" id="edit-guest-name" class="input-field" style="margin-top: 4px;" />
+      </div>
+      <div>
+        <label style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">Group / Circle</label>
+        <select id="edit-guest-circle" class="input-field" style="margin-top: 4px;">
+          <option value="VIP / Elders">VIP / Elders</option>
+          <option value="Bride's Family">Bride's Family</option>
+          <option value="Groom's Family">Groom's Family</option>
+          <option value="Parents' Guests">Parents' Guests</option>
+          <option value="Wedding Party">Wedding Party</option>
+          <option value="Friends">Friends</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">Assign to Round Table (1–60)</label>
+        <select id="edit-guest-table" class="input-field" style="margin-top: 4px;"></select>
+      </div>
+      <div>
+        <label style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">Seating Note (Optional)</label>
+        <input type="text" id="edit-guest-note" class="input-field" style="margin-top: 4px;" placeholder="e.g., VIP / Elder, Near Stage, Aisle Seat" />
+      </div>
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button type="button" id="btn-delete-guest" class="btn-secondary" style="color: var(--danger);">Delete Guest</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="btn-cancel-modal" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-save-guest" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Paste Modal -->
+  <div id="bulk-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Bulk Paste Guest Names</h3>
+      <p style="font-size: 0.82rem; color: var(--muted);">Paste one guest per line. Optionally add a table number after a comma (e.g., <em>Auntie May, 3</em>).</p>
+      <select id="bulk-circle" class="input-field">
+        <option value="VIP / Elders">Circle: VIP / Elders</option>
+        <option value="Bride's Family" selected>Circle: Bride's Family</option>
+        <option value="Groom's Family">Circle: Groom's Family</option>
+        <option value="Parents' Guests">Circle: Parents' Guests</option>
+        <option value="Wedding Party">Circle: Wedding Party</option>
+        <option value="Friends">Circle: Friends</option>
+      </select>
+      <textarea id="bulk-textarea" class="input-field" rows="7" placeholder="Uncle David Chen, 1&#10;Auntie Grace Chen, 1&#10;cousin Emily Wong&#10;Marcus Tan"></textarea>
+      <div class="modal-actions">
+        <button type="button" id="btn-bulk-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-bulk-submit" class="btn-primary">Add Guests</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden CSV File Input -->
+  <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display: none;" />
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kc_banquet_60_custom_fp_v3';
+      const TOTAL_TABLES = 60;
+      const SEATS_PER_TABLE = 10;
+
+      // Default floor plan landmarks (Head Table, Refreshments, and Stage removed)
+      function createDefaultLandmarks() {
+        return [
+          {
+            id: 'lm_dance',
+            sub: 'Centerpiece',
+            title: 'Dance Floor',
+            x: 490,
+            y: 64,
+            w: 300,
+            h: 120,
+            bg: '#e8efe9',
+            border: '#8ea398',
+            fg: '#2d443a',
+            pinnedTop: false
+          },
+          {
+            id: 'lm_entrance',
+            sub: 'Welcome',
+            title: 'Grand Ballroom Entrance',
+            x: 510,
+            y: 744,
+            w: 260,
+            h: 54,
+            bg: '#f4f0e8',
+            border: '#cfc5b6',
+            fg: '#222624',
+            pinnedTop: false
+          }
+        ];
+      }
+
+      // Build 60 default round 10-seat banquet tables with default floor coordinates (10 cols x 6 rows)
+      function createDefaultTables() {
+        const tables = [];
+        for (let i = 1; i <= TOTAL_TABLES; i++) {
+          let label = 'Banquet Round';
+          if (i <= 2) label = 'VIP / Parents & Elders';
+          else if (i <= 14) label = "Bride's Family";
+          else if (i <= 26) label = "Groom's Family";
+          else if (i <= 38) label = "Parents' Guests";
+          else if (i <= 40) label = 'Wedding Party';
+          else if (i <= 50) label = 'College & Close Friends';
+          else label = 'Work & Open Banquet';
+
+          const col = (i - 1) % 10;
+          const row = Math.floor((i - 1) / 10);
+          const x = 65 + col * 118;
+          const y = 255 + row * 78;
+
+          tables.push({ id: i, label: label, capacity: SEATS_PER_TABLE, x: x, y: y });
+        }
+        return tables;
+      }
+
+      // Lightweight sample guest list (110 sample guests across VIP, Bride, Groom, Friends, and Unassigned)
+      function createSampleGuests() {
+        const list = [
+          // Table 1 & 2: VIP / Parents & Elders
+          { name: 'Mr. Raymond Wong (Father of Bride)', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
+          { name: 'Mrs. Mei-Ling Wong (Mother of Bride)', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
+          { name: 'Grandpa Ah-Gong Wong', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
+          { name: 'Grandma Ah-Ma Wong', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
+          { name: 'Uncle Peter Wong', circle: 'VIP / Elders', tableId: 1, note: '' },
+          { name: 'Auntie Susan Wong', circle: 'VIP / Elders', tableId: 1, note: '' },
+          { name: 'Great Uncle Henry Lim', circle: 'VIP / Elders', tableId: 1, note: 'Aisle Seat' },
+          { name: 'Great Auntie Rose Lim', circle: 'VIP / Elders', tableId: 1, note: 'Aisle Seat' },
+
+          { name: 'Mr. David Chen (Father of Groom)', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
+          { name: 'Mrs. Grace Chen (Mother of Groom)', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
+          { name: 'Grandpa Chen', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
+          { name: 'Grandma Chen', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
+          { name: 'Uncle Michael Chen', circle: 'VIP / Elders', tableId: 2, note: '' },
+          { name: 'Auntie Helen Chen', circle: 'VIP / Elders', tableId: 2, note: '' },
+          { name: 'Uncle Thomas Wu', circle: 'VIP / Elders', tableId: 2, note: '' },
+          { name: 'Auntie Linda Wu', circle: 'VIP / Elders', tableId: 2, note: '' },
+
+          // Table 3 & 4: Bride's Family
+          { name: 'Emily Wong', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Jason Wong', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Chloe Lim', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Brandon Lim', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Natalie Tan', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Darren Tan', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Uncle Kenny Lau', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Auntie Fiona Lau', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Tiffany Lau', circle: "Bride's Family", tableId: 3, note: '' },
+          { name: 'Cousin Kevin Lau', circle: "Bride's Family", tableId: 3, note: '' },
+
+          // Table 15: Groom's Family
+          { name: 'Cousin Daniel Chen', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Cousin Rachel Chen', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Uncle Steven Chow', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Auntie Betty Chow', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Cousin Ryan Chow', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Cousin Michelle Chow', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Uncle Albert Ng', circle: "Groom's Family", tableId: 15, note: '' },
+          { name: 'Auntie Diana Ng', circle: "Groom's Family", tableId: 15, note: '' },
+
+          // Table 39: Wedding Party
+          { name: 'Jessica Lin', circle: 'Wedding Party', tableId: 39, note: 'Maid of Honor' },
+          { name: 'Marcus Ho', circle: 'Wedding Party', tableId: 39, note: 'Best Man' },
+          { name: 'Hannah Zhang', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
+          { name: 'Stephanie Kwok', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
+          { name: 'Vivian Yu', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
+          { name: 'Justin Tsai', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
+          { name: 'Eric Chang', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
+          { name: 'Andrew Pham', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
+
+          // Unassigned guests in sidebar ready to drag onto any table
+          { name: 'Uncle Victor Hsu', circle: "Parents' Guests", tableId: null, note: '' },
+          { name: 'Auntie Wendy Hsu', circle: "Parents' Guests", tableId: null, note: '' },
+          { name: 'Dr. Kenneth Ma', circle: "Parents' Guests", tableId: null, note: '' },
+          { name: 'Mrs. Pauline Ma', circle: "Parents' Guests", tableId: null, note: '' },
+          { name: 'Sophia Nguyen', circle: 'Friends', tableId: null, note: '' },
+          { name: 'Tyler Tran', circle: 'Friends', tableId: null, note: 'Plus-One' },
+          { name: 'Olivia Park', circle: 'Friends', tableId: null, note: '' },
+          { name: 'Daniel Kim', circle: 'Friends', tableId: null, note: '' },
+          { name: 'Grace Liu', circle: 'Friends', tableId: null, note: '' },
+          { name: 'Nathaniel Lee', circle: 'Friends', tableId: null, note: '' },
+          { name: 'Cousin Alyssa Wong', circle: "Bride's Family", tableId: null, note: '' },
+          { name: 'Cousin Ethan Chen', circle: "Groom's Family", tableId: null, note: '' }
+        ];
+
+        return list.map((g, idx) => ({
+          id: 'g_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+          name: g.name,
+          circle: g.circle,
+          tableId: g.tableId,
+          note: g.note || ''
+        }));
+      }
+
+      // Application State
+      let state = {
+        event: {
+          couple: 'Kevin & Cindy',
+          date: 'January 9, 2027',
+          venue: 'Grand Banquet Ballroom (60 Tables)'
+        },
+        landmarks: createDefaultLandmarks(),
+        tables: createDefaultTables(),
+        guests: []
+      };
+      let activeRange = '1-10';
+      let activeCenterTab = 'tables'; // 'tables' | 'floorplan'
+      let selectedZoneId = null;
+      let draggedGuestId = null;
+      let editingGuestId = null;
+
+      // Load state from URL hash or localStorage
+      function initState() {
+        const hash = window.location.hash || '';
+        const match = hash.match(/data=([^&]+)/);
+        if (match && match[1]) {
+          try {
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+            if (decoded && Array.isArray(decoded.tables) && Array.isArray(decoded.guests)) {
+              state = normalizeState(decoded);
+              saveState();
+              return;
+            }
+          } catch (e) {}
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.tables) && Array.isArray(parsed.guests)) {
+              state = normalizeState(parsed);
+              return;
+            }
+          }
+        } catch (e) {}
+
+        state.guests = createSampleGuests();
+        saveState();
+      }
+
+      function normalizeState(raw) {
+        const defaultTables = createDefaultTables();
+        const tables = (raw.tables || defaultTables).map((t, idx) => {
+          const fallback = defaultTables[idx] || { x: 80, y: 260, capacity: SEATS_PER_TABLE };
+          return {
+            id: t.id,
+            label: t.label || `Table ${t.id}`,
+            capacity: t.capacity || SEATS_PER_TABLE,
+            x: typeof t.x === 'number' ? t.x : fallback.x,
+            y: typeof t.y === 'number' ? t.y : fallback.y
+          };
+        });
+        return {
+          event: {
+            couple: (raw.event && raw.event.couple) || 'Kevin & Cindy',
+            date: (raw.event && raw.event.date) || 'January 9, 2027',
+            venue: (raw.event && raw.event.venue) || 'Grand Banquet Ballroom (60 Tables)'
+          },
+          landmarks: Array.isArray(raw.landmarks) && raw.landmarks.length ? raw.landmarks : createDefaultLandmarks(),
+          tables: tables,
+          guests: raw.guests || []
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function circleBadgeClass(circle) {
+        if (!circle) return 'c-friends';
+        if (circle.includes('VIP')) return 'c-vip';
+        if (circle.includes('Bride')) return 'c-bride';
+        if (circle.includes('Groom')) return 'c-groom';
+        if (circle.includes('Parents')) return 'c-parents';
+        return 'c-friends';
+      }
+
+      // Render Summary Stats
+      function updateStats() {
+        const total = state.guests.length;
+        const seated = state.guests.filter(g => g.tableId !== null).length;
+        const totalCap = state.tables.reduce((acc, t) => acc + (t.capacity || SEATS_PER_TABLE), 0);
+        const open = Math.max(0, totalCap - seated);
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-seated').textContent = seated;
+        document.getElementById('stat-open').textContent = open;
+        document.getElementById('unassigned-count').textContent = total - seated;
+      }
+
+      // Render Unassigned Guests Sidebar
+      function renderUnassigned() {
+        const container = document.getElementById('unassigned-list');
+        const q = document.getElementById('unassigned-search').value.trim().toLowerCase();
+        const unassigned = state.guests.filter(g => g.tableId === null && (!q || g.name.toLowerCase().includes(q) || g.circle.toLowerCase().includes(q)));
+
+        if (unassigned.length === 0) {
+          container.innerHTML = `<div class="empty-slot-hint">${q ? 'No matching unassigned guests.' : 'All guests are seated! Drag any guest here to unseat.'}</div>`;
+          return;
+        }
+
+        container.innerHTML = unassigned.map(g => `
+          <div class="guest-chip" draggable="true" data-guest-id="${esc(g.id)}">
+            <div class="guest-info">
+              <span class="guest-name">${esc(g.name)}</span>
+              <span class="guest-sub">
+                <span class="circle-badge ${circleBadgeClass(g.circle)}">${esc(g.circle)}</span>
+                ${g.note ? `<span>&bull; ${esc(g.note)}</span>` : ''}
+              </span>
+            </div>
+            <div class="chip-actions">
+              <button type="button" class="chip-btn" data-edit-guest="${esc(g.id)}" title="Assign or Edit">Seat</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Active 10-Table Section (or Search/Open Filter)
+      function renderTables() {
+        const grid = document.getElementById('tables-grid');
+        const searchQ = document.getElementById('table-jump-input').value.trim().toLowerCase();
+
+        // Group guests by tableId once for fast lookup
+        const byTable = new Map();
+        state.tables.forEach(t => byTable.set(t.id, []));
+        state.guests.forEach(g => {
+          if (g.tableId !== null && byTable.has(g.tableId)) {
+            byTable.get(g.tableId).push(g);
+          }
+        });
+
+        let visibleTables = state.tables;
+
+        if (searchQ) {
+          visibleTables = state.tables.filter(t => {
+            const guestsAtTable = byTable.get(t.id) || [];
+            const matchTable = String(t.id) === searchQ || (`table ${t.id}`).includes(searchQ) || t.label.toLowerCase().includes(searchQ);
+            const matchGuest = guestsAtTable.some(g => g.name.toLowerCase().includes(searchQ));
+            return matchTable || matchGuest;
+          });
+        } else if (activeRange === 'open') {
+          visibleTables = state.tables.filter(t => (byTable.get(t.id) || []).length < t.capacity).slice(0, 20);
+        } else {
+          const [startStr, endStr] = activeRange.split('-');
+          const start = Number(startStr);
+          const end = Number(endStr);
+          visibleTables = state.tables.filter(t => t.id >= start && t.id <= end);
+        }
+
+        if (visibleTables.length === 0) {
+          grid.innerHTML = `<div class="empty-slot-hint" style="grid-column: 1 / -1;">No tables match "${esc(searchQ)}".</div>`;
+          return;
+        }
+
+        grid.innerHTML = visibleTables.map(t => {
+          const seated = byTable.get(t.id) || [];
+          const count = seated.length;
+          const cap = t.capacity || SEATS_PER_TABLE;
+          const counterCls = count > cap ? 'over' : count === cap ? 'full' : '';
+
+          // 10 visual seat dots
+          let dotsHtml = '';
+          const dotCount = Math.max(cap, count);
+          for (let i = 0; i < dotCount; i++) {
+            const cls = i >= cap ? 'seat-dot overflow' : i < count ? 'seat-dot filled' : 'seat-dot';
+            dotsHtml += `<span class="${cls}"></span>`;
+          }
+
+          const guestsHtml = seated.length === 0
+            ? `<div class="empty-slot-hint">Drop guests here (0 / ${cap} seats)</div>`
+            : seated.map(g => `
+                <div class="guest-chip" draggable="true" data-guest-id="${esc(g.id)}">
+                  <div class="guest-info">
+                    <span class="guest-name">${esc(g.name)}</span>
+                    <span class="guest-sub">
+                      <span class="circle-badge ${circleBadgeClass(g.circle)}">${esc(g.circle)}</span>
+                      ${g.note ? `<span>&bull; ${esc(g.note)}</span>` : ''}
+                    </span>
+                  </div>
+                  <div class="chip-actions">
+                    <button type="button" class="chip-btn" data-edit-guest="${esc(g.id)}" title="Edit or Move">Edit</button>
+                    <button type="button" class="chip-btn" data-unseat-guest="${esc(g.id)}" title="Unseat">&times;</button>
+                  </div>
+                </div>
+              `).join('');
+
+          return `
+            <article class="table-card" data-table-id="${t.id}">
+              <div class="table-card-head">
+                <div class="table-title-group">
+                  <div class="round-badge" title="Round Table ${t.id} (${cap} seats)">${t.id}</div>
+                  <div style="min-width: 0; flex: 1;">
+                    <div style="font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">Table ${t.id} &bull; Round</div>
+                    <input type="text" class="table-label-input" data-rename-table="${t.id}" value="${esc(t.label)}" aria-label="Table ${t.id} label" />
+                  </div>
+                </div>
+                <span class="seat-counter ${counterCls}">${count} / ${cap}</span>
+              </div>
+              <div class="seat-dots">${dotsHtml}</div>
+              <div class="table-guests">${guestsHtml}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function refreshAll() {
+        renderEventHeader();
+        renderTopLandmarks();
+        updateStats();
+        renderUnassigned();
+        renderTables();
+        if (activeCenterTab === 'floorplan') {
+          renderFloorPlanCanvas();
+        }
+      }
+
+      function renderEventHeader() {
+        const coupleEl = document.getElementById('event-couple');
+        const dateEl = document.getElementById('event-date');
+        const venueEl = document.getElementById('event-venue');
+        if (document.activeElement !== coupleEl) coupleEl.textContent = state.event.couple;
+        if (document.activeElement !== dateEl) dateEl.textContent = state.event.date;
+        if (document.activeElement !== venueEl) venueEl.textContent = state.event.venue;
+
+        document.getElementById('lookup-couple-heading').textContent = state.event.couple;
+        document.getElementById('lookup-sub-heading').textContent = `${state.event.date} • ${state.event.venue} • Type your name below to find your banquet table`;
+      }
+
+      // Bind inline edits on Event Header (Couple, Date, Venue)
+      ['event-couple', 'event-date', 'event-venue'].forEach(elId => {
+        const el = document.getElementById(elId);
+        el.addEventListener('blur', () => {
+          state.event.couple = document.getElementById('event-couple').textContent.trim() || 'Kevin & Cindy';
+          state.event.date = document.getElementById('event-date').textContent.trim() || 'January 9, 2027';
+          state.event.venue = document.getElementById('event-venue').textContent.trim() || 'Grand Banquet Ballroom';
+          saveState();
+          renderEventHeader();
+          showToast('Saved event details');
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            el.blur();
+          }
+        });
+      });
+
+      // Render Top Landmark Boxes (shows only custom zones added by the user, or stays hidden if none)
+      function renderTopLandmarks() {
+        const bar = document.getElementById('top-landmarks-bar');
+        const customTop = state.landmarks.filter(lm => lm.pinnedTop);
+        if (customTop.length === 0) {
+          bar.innerHTML = '';
+          return;
+        }
+        bar.innerHTML = customTop.map(lm => `
+          <div class="landmark-box" style="background: ${esc(lm.bg)}; border-color: ${esc(lm.border)};">
+            <input type="text" class="landmark-label-input" data-lm-id="${esc(lm.id)}" data-lm-field="sub" value="${esc(lm.sub)}" style="color: ${esc(lm.fg)};" aria-label="Landmark category" />
+            <input type="text" class="landmark-title-input" data-lm-id="${esc(lm.id)}" data-lm-field="title" value="${esc(lm.title)}" style="color: ${esc(lm.fg)};" aria-label="Landmark name" />
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('top-landmarks-bar').addEventListener('change', (e) => {
+        const input = e.target.closest('[data-lm-id]');
+        if (!input) return;
+        const lm = state.landmarks.find(item => item.id === input.dataset.lmId);
+        if (!lm) return;
+        const field = input.dataset.lmField;
+        lm[field] = input.value.trim() || (field === 'title' ? 'Custom Zone' : 'Area');
+        saveState();
+        if (activeCenterTab === 'floorplan') renderFloorPlanCanvas();
+        showToast(`Renamed to "${lm.title}"`);
+      });
+
+      // Interactive Floor Plan Map Renderer & Drag-and-Drop Engine
+      function renderFloorPlanCanvas() {
+        const canvas = document.getElementById('floorplan-canvas');
+
+        // Count seated guests per table
+        const counts = new Map();
+        state.tables.forEach(t => counts.set(t.id, 0));
+        state.guests.forEach(g => {
+          if (g.tableId !== null && counts.has(g.tableId)) {
+            counts.set(g.tableId, counts.get(g.tableId) + 1);
+          }
+        });
+
+        const zonesHtml = state.landmarks.map(lm => {
+          const isSelected = lm.id === selectedZoneId;
+          return `
+            <div class="fp-zone ${isSelected ? 'selected' : ''}"
+                 data-fp-zone="${esc(lm.id)}"
+                 style="left: ${lm.x}px; top: ${lm.y}px; width: ${lm.w}px; height: ${lm.h}px; background: ${esc(lm.bg)}; border-color: ${esc(lm.border)}; color: ${esc(lm.fg)};">
+              <span class="fp-zone-sub">${esc(lm.sub)}</span>
+              <span class="fp-zone-title">${esc(lm.title)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const tablesHtml = state.tables.map(t => {
+          const cnt = counts.get(t.id) || 0;
+          const cls = cnt > t.capacity ? 'over' : cnt === t.capacity ? 'full' : '';
+          return `
+            <div class="fp-table-node ${cls}"
+                 data-fp-table="${t.id}"
+                 title="Table ${t.id}: ${esc(t.label)} (${cnt}/${t.capacity} seated)"
+                 style="left: ${t.x}px; top: ${t.y}px;">
+              <span class="fp-table-num">#${t.id}</span>
+              <span class="fp-table-count">${cnt}/${t.capacity}</span>
+              <span class="fp-table-sub">${esc(t.label)}</span>
+            </div>
+          `;
+        }).join('');
+
+        canvas.innerHTML = zonesHtml + tablesHtml;
+        updateZoneInspector();
+      }
+
+      function updateZoneInspector() {
+        const inspector = document.getElementById('zone-inspector');
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!lm) {
+          inspector.style.display = 'none';
+          return;
+        }
+        inspector.style.display = 'flex';
+        document.getElementById('zone-edit-sub').value = lm.sub;
+        document.getElementById('zone-edit-title').value = lm.title;
+        document.getElementById('zone-edit-w').value = lm.w;
+        document.getElementById('zone-edit-h').value = lm.h;
+      }
+
+      // Pointer drag for zones & tables on the Floor Plan Canvas
+      let fpDragState = null;
+      const fpCanvas = document.getElementById('floorplan-canvas');
+
+      fpCanvas.addEventListener('pointerdown', (e) => {
+        const zoneEl = e.target.closest('[data-fp-zone]');
+        const tableEl = e.target.closest('[data-fp-table]');
+        if (!zoneEl && !tableEl) {
+          selectedZoneId = null;
+          renderFloorPlanCanvas();
+          return;
+        }
+
+        if (zoneEl) {
+          const zid = zoneEl.dataset.fpZone;
+          selectedZoneId = zid;
+          const lm = state.landmarks.find(z => z.id === zid);
+          if (!lm) return;
+          fpDragState = {
+            type: 'zone',
+            item: lm,
+            el: zoneEl,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: lm.x,
+            origY: lm.y,
+            moved: false
+          };
+          renderFloorPlanCanvas();
+        } else if (tableEl) {
+          const tid = Number(tableEl.dataset.fpTable);
+          const tbl = state.tables.find(t => t.id === tid);
+          if (!tbl) return;
+          fpDragState = {
+            type: 'table',
+            item: tbl,
+            el: tableEl,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: tbl.x,
+            origY: tbl.y,
+            moved: false
+          };
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!fpDragState) return;
+        const dx = e.clientX - fpDragState.startX;
+        const dy = e.clientY - fpDragState.startY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) fpDragState.moved = true;
+
+        const maxW = fpDragState.type === 'zone' ? 1280 - fpDragState.item.w : 1280 - 68;
+        const maxH = fpDragState.type === 'zone' ? 820 - fpDragState.item.h : 820 - 68;
+        const nextX = Math.max(0, Math.min(maxW, Math.round((fpDragState.origX + dx) / 4) * 4));
+        const nextY = Math.max(0, Math.min(maxH, Math.round((fpDragState.origY + dy) / 4) * 4));
+
+        fpDragState.item.x = nextX;
+        fpDragState.item.y = nextY;
+
+        const targetDom = fpDragState.type === 'zone'
+          ? fpCanvas.querySelector(`[data-fp-zone="${fpDragState.item.id}"]`)
+          : fpCanvas.querySelector(`[data-fp-table="${fpDragState.item.id}"]`);
+        if (targetDom) {
+          targetDom.style.left = nextX + 'px';
+          targetDom.style.top = nextY + 'px';
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!fpDragState) return;
+        const wasMoved = fpDragState.moved;
+        const dragInfo = fpDragState;
+        fpDragState = null;
+        if (wasMoved) {
+          saveState();
+        } else if (dragInfo.type === 'table') {
+          // Clicking a table on the map jumps straight to that table in Tables Grid
+          const tid = dragInfo.item.id;
+          const sectionStart = Math.floor((tid - 1) / 10) * 10 + 1;
+          activeRange = `${sectionStart}-${sectionStart + 9}`;
+          updateTabActiveStates();
+          switchMainTab('tables');
+          showToast(`Opened Table ${tid} (${dragInfo.item.label})`);
+        }
+      });
+
+      // Zone Inspector Inputs
+      document.getElementById('zone-edit-sub').addEventListener('input', (e) => {
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!lm) return;
+        lm.sub = e.target.value;
+        saveState();
+        renderTopLandmarks();
+        renderFloorPlanCanvas();
+      });
+
+      document.getElementById('zone-edit-title').addEventListener('input', (e) => {
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!lm) return;
+        lm.title = e.target.value;
+        saveState();
+        renderTopLandmarks();
+        renderFloorPlanCanvas();
+      });
+
+      document.getElementById('zone-edit-w').addEventListener('change', (e) => {
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!lm) return;
+        lm.w = Math.max(80, Math.min(600, Number(e.target.value) || 200));
+        saveState();
+        renderFloorPlanCanvas();
+      });
+
+      document.getElementById('zone-edit-h').addEventListener('change', (e) => {
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!lm) return;
+        lm.h = Math.max(44, Math.min(400, Number(e.target.value) || 70));
+        saveState();
+        renderFloorPlanCanvas();
+      });
+
+      document.getElementById('zone-color-swatches').addEventListener('click', (e) => {
+        const btn = e.target.closest('.color-swatch');
+        const lm = state.landmarks.find(z => z.id === selectedZoneId);
+        if (!btn || !lm) return;
+        lm.bg = btn.dataset.bg;
+        lm.border = btn.dataset.border;
+        lm.fg = btn.dataset.fg;
+        saveState();
+        renderTopLandmarks();
+        renderFloorPlanCanvas();
+      });
+
+      document.getElementById('btn-delete-zone').addEventListener('click', () => {
+        if (!selectedZoneId) return;
+        const idx = state.landmarks.findIndex(z => z.id === selectedZoneId);
+        if (idx === -1) return;
+        const removed = state.landmarks.splice(idx, 1)[0];
+        selectedZoneId = null;
+        saveState();
+        renderTopLandmarks();
+        renderFloorPlanCanvas();
+        showToast(`Deleted "${removed.title}"`);
+      });
+
+      function addCustomLandmark(title, sub) {
+        const newZone = {
+          id: 'lm_' + Date.now(),
+          sub: sub || 'Custom Area',
+          title: title || 'New Custom Zone',
+          x: 120 + (state.landmarks.length % 5) * 40,
+          y: 140 + (state.landmarks.length % 4) * 24,
+          w: 220,
+          h: 68,
+          bg: '#fbf5e8',
+          border: '#dfc594',
+          fg: '#78561e'
+        };
+        state.landmarks.push(newZone);
+        selectedZoneId = newZone.id;
+        saveState();
+        renderTopLandmarks();
+        renderFloorPlanCanvas();
+        showToast(`Added "${newZone.title}" — click or drag to customize`);
+      }
+
+      document.getElementById('btn-add-zone').addEventListener('click', () => {
+        addCustomLandmark('Custom Bar / Lounge', 'Reception');
+      });
+
+      document.getElementById('fp-preset-zone').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const [title, sub] = e.target.value.split('|');
+        addCustomLandmark(title, sub);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-auto-layout').addEventListener('click', () => {
+        state.tables.forEach((t, idx) => {
+          const col = idx % 10;
+          const row = Math.floor(idx / 10);
+          t.x = 65 + col * 118;
+          t.y = 255 + row * 78;
+        });
+        saveState();
+        renderFloorPlanCanvas();
+        showToast('Arranged all 60 tables into a clean ballroom grid');
+      });
+
+      // Drag & Drop Events (Delegated)
+      document.addEventListener('dragstart', (e) => {
+        const chip = e.target.closest('[data-guest-id]');
+        if (!chip) return;
+        draggedGuestId = chip.dataset.guestId;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', draggedGuestId);
+      });
+
+      document.addEventListener('dragend', () => {
+        draggedGuestId = null;
+        document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+      });
+
+      document.addEventListener('dragover', (e) => {
+        const tableCard = e.target.closest('[data-table-id]');
+        const unassignedBox = e.target.closest('#unassigned-list');
+        if (tableCard || unassignedBox) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+        }
+      });
+
+      document.addEventListener('dragenter', (e) => {
+        const tableCard = e.target.closest('[data-table-id]');
+        if (tableCard) tableCard.classList.add('drag-over');
+        const unassignedBox = e.target.closest('#unassigned-list');
+        if (unassignedBox) unassignedBox.classList.add('drag-over');
+      });
+
+      document.addEventListener('dragleave', (e) => {
+        const tableCard = e.target.closest('[data-table-id]');
+        if (tableCard && !tableCard.contains(e.relatedTarget)) {
+          tableCard.classList.remove('drag-over');
+        }
+        const unassignedBox = e.target.closest('#unassigned-list');
+        if (unassignedBox && !unassignedBox.contains(e.relatedTarget)) {
+          unassignedBox.classList.remove('drag-over');
+        }
+      });
+
+      document.addEventListener('drop', (e) => {
+        const tableCard = e.target.closest('[data-table-id]');
+        const unassignedBox = e.target.closest('#unassigned-list');
+        if (!tableCard && !unassignedBox) return;
+        e.preventDefault();
+        document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+
+        const gid = draggedGuestId || e.dataTransfer.getData('text/plain');
+        const guest = state.guests.find(g => g.id === gid);
+        if (!guest) return;
+
+        if (tableCard) {
+          const targetId = Number(tableCard.dataset.tableId);
+          guest.tableId = targetId;
+          saveState();
+          refreshAll();
+          showToast(`Seated ${guest.name} at Table ${targetId}`);
+        } else if (unassignedBox) {
+          guest.tableId = null;
+          saveState();
+          refreshAll();
+          showToast(`Unseated ${guest.name}`);
+        }
+      });
+
+      // Delegated Click & Input Actions
+      document.addEventListener('click', (e) => {
+        // Edit / Assign Guest Modal Trigger
+        const editBtn = e.target.closest('[data-edit-guest]');
+        if (editBtn) {
+          openGuestModal(editBtn.dataset.editGuest);
+          return;
+        }
+
+        // Unseat Guest Button
+        const unseatBtn = e.target.closest('[data-unseat-guest]');
+        if (unseatBtn) {
+          const g = state.guests.find(item => item.id === unseatBtn.dataset.unseatGuest);
+          if (g) {
+            g.tableId = null;
+            saveState();
+            refreshAll();
+            showToast(`Unseated ${g.name}`);
+          }
+          return;
+        }
+
+        // Section Tabs
+        const tabBtn = e.target.closest('[data-range]');
+        if (tabBtn) {
+          activeRange = tabBtn.dataset.range;
+          updateTabActiveStates();
+          document.getElementById('table-jump-input').value = '';
+          renderTables();
+        }
+      });
+
+      function updateTabActiveStates() {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.range === activeRange);
+        });
+      }
+
+      // Inline Table Label Rename
+      document.addEventListener('change', (e) => {
+        const renameInput = e.target.closest('[data-rename-table]');
+        if (renameInput) {
+          const tid = Number(renameInput.dataset.renameTable);
+          const tbl = state.tables.find(t => t.id === tid);
+          if (tbl) {
+            tbl.label = renameInput.value.trim() || `Table ${tid}`;
+            saveState();
+            if (activeCenterTab === 'floorplan') renderFloorPlanCanvas();
+            showToast(`Renamed Table ${tid} to "${tbl.label}"`);
+          }
+        }
+      });
+
+      // Quick Add Guest Form
+      document.getElementById('quick-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('new-guest-name');
+        const circleSelect = document.getElementById('new-guest-circle');
+        const noteInput = document.getElementById('new-guest-note');
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        state.guests.unshift({
+          id: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name: name,
+          circle: circleSelect.value,
+          tableId: null,
+          note: noteInput.value.trim()
+        });
+        nameInput.value = '';
+        noteInput.value = '';
+        saveState();
+        refreshAll();
+        showToast(`Added ${name} to Unassigned`);
+      });
+
+      // Search Filters
+      document.getElementById('unassigned-search').addEventListener('input', renderUnassigned);
+      document.getElementById('table-jump-input').addEventListener('input', renderTables);
+
+      // Guest Edit / Assign Modal
+      function openGuestModal(guestId) {
+        const g = state.guests.find(item => item.id === guestId);
+        if (!g) return;
+        editingGuestId = guestId;
+
+        document.getElementById('edit-guest-name').value = g.name;
+        document.getElementById('edit-guest-circle').value = g.circle;
+        document.getElementById('edit-guest-note').value = g.note || '';
+
+        // Populate 60 round tables dropdown with live seat counts
+        const counts = new Map();
+        state.guests.forEach(item => {
+          if (item.tableId !== null) counts.set(item.tableId, (counts.get(item.tableId) || 0) + 1);
+        });
+
+        const select = document.getElementById('edit-guest-table');
+        select.innerHTML = `<option value="">-- Unassigned (Sidebar) --</option>` +
+          state.tables.map(t => {
+            const c = counts.get(t.id) || 0;
+            return `<option value="${t.id}" ${g.tableId === t.id ? 'selected' : ''}>Table ${t.id} — ${esc(t.label)} (${c}/${t.capacity} seats)</option>`;
+          }).join('');
+
+        document.getElementById('guest-modal').classList.add('open');
+      }
+
+      document.getElementById('btn-cancel-modal').addEventListener('click', () => {
+        document.getElementById('guest-modal').classList.remove('open');
+        editingGuestId = null;
+      });
+
+      document.getElementById('btn-save-guest').addEventListener('click', () => {
+        const g = state.guests.find(item => item.id === editingGuestId);
+        if (!g) return;
+        const newName = document.getElementById('edit-guest-name').value.trim();
+        if (newName) g.name = newName;
+        g.circle = document.getElementById('edit-guest-circle').value;
+        const tblVal = document.getElementById('edit-guest-table').value;
+        g.tableId = tblVal === '' ? null : Number(tblVal);
+        g.note = document.getElementById('edit-guest-note').value.trim();
+
+        document.getElementById('guest-modal').classList.remove('open');
+        editingGuestId = null;
+        saveState();
+        refreshAll();
+        showToast(`Updated ${g.name}`);
+      });
+
+      document.getElementById('btn-delete-guest').addEventListener('click', () => {
+        if (!editingGuestId) return;
+        const idx = state.guests.findIndex(item => item.id === editingGuestId);
+        if (idx !== -1) {
+          const removed = state.guests.splice(idx, 1)[0];
+          showToast(`Removed ${removed.name}`);
+        }
+        document.getElementById('guest-modal').classList.remove('open');
+        editingGuestId = null;
+        saveState();
+        refreshAll();
+      });
+
+      // Bulk Paste Modal
+      document.getElementById('btn-bulk-open').addEventListener('click', () => {
+        document.getElementById('bulk-textarea').value = '';
+        document.getElementById('bulk-modal').classList.add('open');
+      });
+
+      document.getElementById('btn-bulk-cancel').addEventListener('click', () => {
+        document.getElementById('bulk-modal').classList.remove('open');
+      });
+
+      document.getElementById('btn-bulk-submit').addEventListener('click', () => {
+        const raw = document.getElementById('bulk-textarea').value;
+        const circle = document.getElementById('bulk-circle').value;
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+
+        lines.forEach(line => {
+          const parts = line.split(',');
+          const name = (parts[0] || '').trim();
+          if (!name) return;
+          let tableId = null;
+          if (parts[1]) {
+            const num = parseInt(parts[1].replace(/\D/g, ''), 10);
+            if (num >= 1 && num <= TOTAL_TABLES) tableId = num;
+          }
+          state.guests.push({
+            id: 'g_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5),
+            name: name,
+            circle: circle,
+            tableId: tableId,
+            note: ''
+          });
+          added++;
+        });
+
+        document.getElementById('bulk-modal').classList.remove('open');
+        saveState();
+        refreshAll();
+        showToast(`Added ${added} guests`);
+      });
+
+      // Clear All & Load Sample
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (!confirm('Remove all guests and keep the 60 empty tables?')) return;
+        state.guests = [];
+        saveState();
+        refreshAll();
+        showToast('Cleared all guests (60 tables ready)');
+      });
+
+      document.getElementById('btn-load-sample').addEventListener('click', () => {
+        if (state.guests.length > 0 && !confirm('Replace current guest list with the sample banquet guests?')) return;
+        state.guests = createSampleGuests();
+        saveState();
+        refreshAll();
+        showToast('Loaded sample banquet guests');
+      });
+
+      // CSV Export & Import
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const rows = [['Guest Name', 'Table Number', 'Table Label', 'Group / Circle', 'Note']];
+        const tableMap = new Map(state.tables.map(t => [t.id, t.label]));
+        state.guests.forEach(g => {
+          rows.push([
+            `"${(g.name || '').replace(/"/g, '""')}"`,
+            g.tableId || '',
+            `"${(g.tableId ? (tableMap.get(g.tableId) || '') : 'Unassigned').replace(/"/g, '""')}"`,
+            `"${(g.circle || '').replace(/"/g, '""')}"`,
+            `"${(g.note || '').replace(/"/g, '""')}"`
+          ]);
+        });
+        const csvContent = rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kevin-cindy-60-tables-seating.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV file');
+      });
+
+      document.getElementById('btn-import-csv').addEventListener('click', () => {
+        document.getElementById('csv-file-input').click();
+      });
+
+      document.getElementById('csv-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const lines = String(evt.target.result || '').split(/\r?\n/).filter(Boolean);
+          let imported = 0;
+          lines.forEach((line, idx) => {
+            const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            if (idx === 0 && cols[0].toLowerCase().includes('name')) return;
+            const name = cols[0];
+            if (!name) return;
+            const tNum = parseInt((cols[1] || '').replace(/\D/g, ''), 10);
+            const tableId = (tNum >= 1 && tNum <= TOTAL_TABLES) ? tNum : null;
+            const circle = cols[3] || cols[2] || 'Friends';
+            const note = cols[4] || '';
+            state.guests.push({
+              id: 'g_' + Date.now() + '_' + imported + '_' + Math.random().toString(36).slice(2, 5),
+              name: name,
+              circle: circle,
+              tableId: tableId,
+              note: note
+            });
+            imported++;
+          });
+          saveState();
+          refreshAll();
+          showToast(`Imported ${imported} guests from CSV`);
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Shareable URL Link
+      document.getElementById('btn-share-link').addEventListener('click', () => {
+        try {
+          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+          const shareUrl = window.location.href.split('#')[0] + '#data=' + encoded;
+          window.history.replaceState(null, '', '#data=' + encoded);
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+              showToast('Shareable link copied to clipboard!');
+            }).catch(() => fallbackCopy(shareUrl));
+          } else {
+            fallbackCopy(shareUrl);
+          }
+        } catch (err) {
+          showToast('Use Export CSV to share large lists');
+        }
+      });
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Shareable link copied!');
+      }
+
+      // Mode Switching: Tables Grid vs Floor Plan Map vs Day-Of Guest Lookup
+      const plannerView = document.getElementById('planner-view');
+      const lookupView = document.getElementById('lookup-view');
+      const tablesSectionView = document.getElementById('tables-section-view');
+      const floorplanSectionView = document.getElementById('floorplan-section-view');
+      const btnModePlanner = document.getElementById('btn-mode-planner');
+      const btnModeFloorplan = document.getElementById('btn-mode-floorplan');
+      const btnModeLookup = document.getElementById('btn-mode-lookup');
+
+      function switchMainTab(mode) {
+        btnModePlanner.classList.toggle('active', mode === 'tables');
+        btnModeFloorplan.classList.toggle('active', mode === 'floorplan');
+        btnModeLookup.classList.toggle('active', mode === 'lookup');
+
+        if (mode === 'lookup') {
+          plannerView.style.display = 'none';
+          lookupView.style.display = 'block';
+          renderLookupResults();
+          document.getElementById('lookup-search-input').focus();
+          return;
+        }
+
+        plannerView.style.display = 'grid';
+        lookupView.style.display = 'none';
+        activeCenterTab = mode;
+
+        if (mode === 'tables') {
+          tablesSectionView.style.display = 'flex';
+          floorplanSectionView.classList.remove('active');
+          renderTables();
+        } else {
+          tablesSectionView.style.display = 'none';
+          floorplanSectionView.classList.add('active');
+          renderFloorPlanCanvas();
+        }
+      }
+
+      btnModePlanner.addEventListener('click', () => switchMainTab('tables'));
+      btnModeFloorplan.addEventListener('click', () => switchMainTab('floorplan'));
+      btnModeLookup.addEventListener('click', () => switchMainTab('lookup'));
+
+      // Day-Of Guest Search
+      document.getElementById('lookup-search-input').addEventListener('input', renderLookupResults);
+
+      function renderLookupResults() {
+        const q = document.getElementById('lookup-search-input').value.trim().toLowerCase();
+        const container = document.getElementById('lookup-results');
+
+        if (!q) {
+          container.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 0.88rem; padding: 12px 0;">Start typing your name to see your table number and tablemates.</p>`;
+          return;
+        }
+
+        const matches = state.guests.filter(g => g.name.toLowerCase().includes(q)).slice(0, 20);
+        if (matches.length === 0) {
+          container.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 0.9rem; padding: 12px 0;">No guests found matching "${esc(q)}".</p>`;
+          return;
+        }
+
+        const tableMap = new Map(state.tables.map(t => [t.id, t]));
+        container.innerHTML = matches.map(g => {
+          const tbl = g.tableId ? tableMap.get(g.tableId) : null;
+          const mates = g.tableId
+            ? state.guests.filter(m => m.tableId === g.tableId && m.id !== g.id).map(m => m.name)
+            : [];
+
+          return `
+            <div class="result-ticket">
+              <div class="result-top">
+                <span class="result-name">${esc(g.name)}</span>
+                <span class="result-table-badge">${tbl ? `Table ${tbl.id}` : 'See Host'}</span>
+              </div>
+              <div style="font-size: 0.82rem; font-weight: 600; color: var(--sage-dark);">
+                ${tbl ? `${esc(tbl.label)} &bull; Round Table (10 Seats)` : 'Table assignment pending'}
+              </div>
+              ${mates.length > 0 ? `<div class="result-mates"><strong>Seated with:</strong> ${esc(mates.join(', '))}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Initialize App
+      initState();
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
