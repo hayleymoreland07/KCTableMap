@@ -1,0 +1,267 @@
+<!-- ... existing code ... -->
+    .result-mates {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .result-ticket {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .result-ticket:hover,
+    .result-ticket.active-ticket {
+      border-color: var(--sage);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(74, 107, 93, 0.14);
+    }
+
+    /* Guest Day-Of Floor Map Spotlight */
+    .guest-map-card {
+      margin-top: 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: #fcfbf8;
+      padding: 12px;
+      display: none;
+    }
+
+    .guest-map-card.visible {
+      display: block;
+    }
+
+    .guest-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .guest-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1280 / 820;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: #fcfbf8;
+      background-image: radial-gradient(circle, #dcd4c6 1px, transparent 1px);
+      background-size: 16px 16px;
+      overflow: hidden;
+    }
+
+    .gmap-zone {
+      position: absolute;
+      border-radius: 6px;
+      border: 1.5px solid #8ea398;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 4px;
+      overflow: hidden;
+      line-height: 1.1;
+    }
+
+    .gmap-zone-sub {
+      font-size: clamp(0.42rem, 0.9vw, 0.56rem);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    .gmap-zone-title {
+      font-family: var(--font-serif);
+      font-size: clamp(0.55rem, 1.25vw, 0.78rem);
+      font-weight: 700;
+    }
+
+    .gmap-table {
+      position: absolute;
+      width: 5.3125%;
+      height: 8.2927%;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #b8c4bd;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(0.5rem, 1.15vw, 0.74rem);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    @keyframes pulseTableBeacon {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(184, 93, 111, 0.65), 0 4px 12px rgba(0, 0, 0, 0.2);
+        transform: scale(1.24);
+      }
+      50% {
+        box-shadow: 0 0 0 9px rgba(184, 93, 111, 0), 0 4px 12px rgba(0, 0, 0, 0.2);
+        transform: scale(1.34);
+      }
+    }
+
+    .gmap-table.highlighted {
+      background: var(--rose);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      z-index: 10;
+      animation: pulseTableBeacon 1.6s infinite ease-in-out;
+    }
+
+    /* Modals */
+<!-- ... existing code ... -->
+  <!-- DAY-OF GUEST LOOKUP VIEW -->
+  <section id="lookup-view" class="lookup-container" style="max-width: 780px;">
+    <div class="lookup-card">
+      <h2 id="lookup-couple-heading">Kevin &amp; Cindy</h2>
+      <p id="lookup-sub-heading" class="lookup-sub">January 9, 2027 • Grand Banquet Ballroom • Type your name below to find your banquet table</p>
+      <input type="text" id="lookup-search-input" class="lookup-search" placeholder="Enter your first or last name..." autocomplete="off">
+      <div id="lookup-results" class="lookup-results">
+        <p style="text-align: center; color: var(--muted); font-size: 0.88rem; padding: 12px 0;">
+          Start typing your name to see your table number and tablemates.
+        </p>
+      </div>
+
+      <!-- Interactive Ballroom Floor Map Spotlight for Guests -->
+      <div id="guest-map-card" class="guest-map-card">
+        <div class="guest-map-header">
+          <span id="guest-map-caption">Ballroom Floor Map</span>
+          <span style="font-size: 0.74rem; color: var(--rose); font-weight: 700;">● Highlighted = Your Table</span>
+        </div>
+        <div id="guest-map-stage" class="guest-map-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Edit / Assign Guest Modal -->
+<!-- ... existing code ... -->
+      // Day-Of Guest Search + Ballroom Floor Map Spotlight
+      let highlightedLookupTableId = null;
+      let selectedLookupGuestId = null;
+
+      document.getElementById('lookup-search-input').addEventListener('input', () => {
+        selectedLookupGuestId = null;
+        renderLookupResults();
+      });
+
+      document.getElementById('lookup-results').addEventListener('click', (e) => {
+        const ticket = e.target.closest('[data-lookup-guest-id]');
+        if (!ticket) return;
+        selectedLookupGuestId = ticket.dataset.lookupGuestId;
+        highlightedLookupTableId = ticket.dataset.lookupTableId ? Number(ticket.dataset.lookupTableId) : null;
+        renderLookupResults();
+      });
+
+      function renderGuestFloorMap(highlightTableId, guestName) {
+        const mapCard = document.getElementById('guest-map-card');
+        const mapStage = document.getElementById('guest-map-stage');
+        const mapCaption = document.getElementById('guest-map-caption');
+
+        if (!highlightTableId) {
+          mapCard.classList.remove('visible');
+          mapStage.innerHTML = '';
+          return;
+        }
+
+        const targetTbl = state.tables.find(t => t.id === highlightTableId);
+        mapCard.classList.add('visible');
+        mapCaption.textContent = targetTbl
+          ? `${guestName ? guestName + ' — ' : ''}Table ${targetTbl.id} (${targetTbl.label})`
+          : `Table ${highlightTableId}`;
+
+        const zonesHtml = state.landmarks.map(lm => {
+          const leftPct = ((lm.x / 1280) * 100).toFixed(2);
+          const topPct = ((lm.y / 820) * 100).toFixed(2);
+          const wPct = ((lm.w / 1280) * 100).toFixed(2);
+          const hPct = ((lm.h / 820) * 100).toFixed(2);
+          return `
+            <div class="gmap-zone" style="left: ${leftPct}%; top: ${topPct}%; width: ${wPct}%; height: ${hPct}%; background: ${esc(lm.bg)}; border-color: ${esc(lm.border)}; color: ${esc(lm.fg)};">
+              <span class="gmap-zone-sub">${esc(lm.sub)}</span>
+              <span class="gmap-zone-title">${esc(lm.title)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const tablesHtml = state.tables.map(t => {
+          const leftPct = ((t.x / 1280) * 100).toFixed(2);
+          const topPct = ((t.y / 820) * 100).toFixed(2);
+          const isMatch = t.id === highlightTableId;
+          return `
+            <div class="gmap-table ${isMatch ? 'highlighted' : ''}"
+                 style="left: ${leftPct}%; top: ${topPct}%;"
+                 title="Table ${t.id}: ${esc(t.label)}">
+              ${t.id}
+            </div>
+          `;
+        }).join('');
+
+        mapStage.innerHTML = zonesHtml + tablesHtml;
+      }
+
+      function renderLookupResults() {
+        const q = document.getElementById('lookup-search-input').value.trim().toLowerCase();
+        const container = document.getElementById('lookup-results');
+
+        if (!q) {
+          highlightedLookupTableId = null;
+          selectedLookupGuestId = null;
+          renderGuestFloorMap(null, '');
+          container.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 0.88rem; padding: 12px 0;">Start typing your name to see your table number and tablemates.</p>`;
+          return;
+        }
+
+        const matches = state.guests.filter(g => g.name.toLowerCase().includes(q)).slice(0, 20);
+        if (matches.length === 0) {
+          highlightedLookupTableId = null;
+          renderGuestFloorMap(null, '');
+          container.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 0.9rem; padding: 12px 0;">No guests found matching "${esc(q)}".</p>`;
+          return;
+        }
+
+        let activeGuest = matches.find(m => m.id === selectedLookupGuestId) || matches.find(m => m.tableId !== null) || matches[0];
+        highlightedLookupTableId = activeGuest && activeGuest.tableId ? activeGuest.tableId : null;
+
+        const tableMap = new Map(state.tables.map(t => [t.id, t]));
+        container.innerHTML = matches.map(g => {
+          const tbl = g.tableId ? tableMap.get(g.tableId) : null;
+          const mates = g.tableId
+            ? state.guests.filter(m => m.tableId === g.tableId && m.id !== g.id).map(m => m.name)
+            : [];
+          const isSelected = activeGuest && g.id === activeGuest.id;
+
+          return `
+            <div class="result-ticket ${isSelected ? 'active-ticket' : ''}"
+                 data-lookup-guest-id="${esc(g.id)}"
+                 data-lookup-table-id="${tbl ? tbl.id : ''}">
+              <div class="result-top">
+                <span class="result-name">${esc(g.name)}</span>
+                <span class="result-table-badge">${tbl ? `Table ${tbl.id}` : 'See Host'}</span>
+              </div>
+              <div style="font-size: 0.82rem; font-weight: 600; color: var(--sage-dark);">
+                ${tbl ? `${esc(tbl.label)} &bull; Round Table (10 Seats)` : 'Table assignment pending'}
+              </div>
+              ${mates.length > 0 ? `<div class="result-mates"><strong>Seated with:</strong> ${esc(mates.join(', '))}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        renderGuestFloorMap(highlightedLookupTableId, activeGuest ? activeGuest.name : '');
+      }
+
+      // Initialize App
+      initState();
+    })();
+  </script>
+
+</body></html>
