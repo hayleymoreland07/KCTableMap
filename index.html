@@ -976,8 +976,7 @@
           <button type="button" id="btn-mode-floorplan" class="mode-btn">Floor Plan Map</button>
           <button type="button" id="btn-mode-lookup" class="mode-btn">Day-Of Lookup</button>
         </div>
-        <button type="button" id="btn-load-sample" class="btn-gold">Load Sample</button>
-        <button type="button" id="btn-import-csv" class="btn-secondary">Import CSV</button>
+        <button type="button" id="btn-import-csv" class="btn-gold">Import CSV</button>
         <button type="button" id="btn-export-csv" class="btn-secondary">Export CSV</button>
         <button type="button" id="btn-share-link" class="btn-primary">Share Link</button>
       </div>
@@ -1167,6 +1166,37 @@
     </div>
   </div>
 
+  <!-- Share & Short Link Modal -->
+  <div id="share-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <h3>Share Seating Chart Link</h3>
+      <p style="font-size: 0.82rem; color: var(--muted);">
+        Your layout is compressed automatically to keep the link compact. Copy the <strong>Compressed Layout Link</strong> to send your exact edits to the bride, or use <strong>TinyURL</strong> to turn it into a 20-character link for texting &amp; QR codes.
+      </p>
+      <div>
+        <label style="font-size: 0.76rem; font-weight: 700; color: var(--sage-dark); display: flex; justify-content: space-between;">
+          <span>Compressed Layout Link (Includes all guests &amp; edits)</span>
+          <span id="share-char-count" style="color: var(--muted); font-weight: 500;"></span>
+        </label>
+        <div style="display: flex; gap: 6px; margin-top: 4px;">
+          <input type="text" id="share-full-url" class="input-field" readonly style="font-size: 0.78rem; background: var(--surface-alt);" />
+          <button type="button" id="btn-copy-full-url" class="btn-primary" style="flex-shrink: 0;">Copy</button>
+        </div>
+      </div>
+      <div>
+        <label style="font-size: 0.76rem; font-weight: 700; color: var(--sage-dark);">Clean Hosted URL (For GitHub Pages / QR Sign)</label>
+        <div style="display: flex; gap: 6px; margin-top: 4px;">
+          <input type="text" id="share-clean-url" class="input-field" readonly style="font-size: 0.78rem; background: var(--surface-alt);" />
+          <button type="button" id="btn-copy-clean-url" class="btn-secondary" style="flex-shrink: 0;">Copy</button>
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content: space-between; margin-top: 8px;">
+        <a id="btn-open-tinyurl" href="https://tinyurl.com" target="_blank" rel="noopener noreferrer" class="btn-gold" style="text-decoration: none; display: inline-flex; align-items: center;">Shorten via TinyURL &nearr;</a>
+        <button type="button" id="btn-share-close" class="btn-secondary">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden CSV File Input -->
   <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display: none;" />
 
@@ -1234,85 +1264,6 @@
         return tables;
       }
 
-      // Lightweight sample guest list (110 sample guests across VIP, Bride, Groom, Friends, and Unassigned)
-      function createSampleGuests() {
-        const list = [
-          // Table 1 & 2: VIP / Parents & Elders
-          { name: 'Mr. Raymond Wong (Father of Bride)', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
-          { name: 'Mrs. Mei-Ling Wong (Mother of Bride)', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
-          { name: 'Grandpa Ah-Gong Wong', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
-          { name: 'Grandma Ah-Ma Wong', circle: 'VIP / Elders', tableId: 1, note: 'VIP / Elder' },
-          { name: 'Uncle Peter Wong', circle: 'VIP / Elders', tableId: 1, note: '' },
-          { name: 'Auntie Susan Wong', circle: 'VIP / Elders', tableId: 1, note: '' },
-          { name: 'Great Uncle Henry Lim', circle: 'VIP / Elders', tableId: 1, note: 'Aisle Seat' },
-          { name: 'Great Auntie Rose Lim', circle: 'VIP / Elders', tableId: 1, note: 'Aisle Seat' },
-
-          { name: 'Mr. David Chen (Father of Groom)', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
-          { name: 'Mrs. Grace Chen (Mother of Groom)', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
-          { name: 'Grandpa Chen', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
-          { name: 'Grandma Chen', circle: 'VIP / Elders', tableId: 2, note: 'VIP / Elder' },
-          { name: 'Uncle Michael Chen', circle: 'VIP / Elders', tableId: 2, note: '' },
-          { name: 'Auntie Helen Chen', circle: 'VIP / Elders', tableId: 2, note: '' },
-          { name: 'Uncle Thomas Wu', circle: 'VIP / Elders', tableId: 2, note: '' },
-          { name: 'Auntie Linda Wu', circle: 'VIP / Elders', tableId: 2, note: '' },
-
-          // Table 3 & 4: Bride's Family
-          { name: 'Emily Wong', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Jason Wong', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Chloe Lim', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Brandon Lim', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Natalie Tan', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Darren Tan', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Uncle Kenny Lau', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Auntie Fiona Lau', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Tiffany Lau', circle: "Bride's Family", tableId: 3, note: '' },
-          { name: 'Cousin Kevin Lau', circle: "Bride's Family", tableId: 3, note: '' },
-
-          // Table 15: Groom's Family
-          { name: 'Cousin Daniel Chen', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Cousin Rachel Chen', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Uncle Steven Chow', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Auntie Betty Chow', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Cousin Ryan Chow', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Cousin Michelle Chow', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Uncle Albert Ng', circle: "Groom's Family", tableId: 15, note: '' },
-          { name: 'Auntie Diana Ng', circle: "Groom's Family", tableId: 15, note: '' },
-
-          // Table 39: Wedding Party
-          { name: 'Jessica Lin', circle: 'Wedding Party', tableId: 39, note: 'Maid of Honor' },
-          { name: 'Marcus Ho', circle: 'Wedding Party', tableId: 39, note: 'Best Man' },
-          { name: 'Hannah Zhang', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
-          { name: 'Stephanie Kwok', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
-          { name: 'Vivian Yu', circle: 'Wedding Party', tableId: 39, note: 'Bridesmaid' },
-          { name: 'Justin Tsai', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
-          { name: 'Eric Chang', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
-          { name: 'Andrew Pham', circle: 'Wedding Party', tableId: 39, note: 'Groomsman' },
-
-          // Unassigned guests in sidebar ready to drag onto any table
-          { name: 'Uncle Victor Hsu', circle: "Parents' Guests", tableId: null, note: '' },
-          { name: 'Auntie Wendy Hsu', circle: "Parents' Guests", tableId: null, note: '' },
-          { name: 'Dr. Kenneth Ma', circle: "Parents' Guests", tableId: null, note: '' },
-          { name: 'Mrs. Pauline Ma', circle: "Parents' Guests", tableId: null, note: '' },
-          { name: 'Sophia Nguyen', circle: 'Friends', tableId: null, note: '' },
-          { name: 'Tyler Tran', circle: 'Friends', tableId: null, note: 'Plus-One' },
-          { name: 'Olivia Park', circle: 'Friends', tableId: null, note: '' },
-          { name: 'Daniel Kim', circle: 'Friends', tableId: null, note: '' },
-          { name: 'Grace Liu', circle: 'Friends', tableId: null, note: '' },
-          { name: 'Nathaniel Lee', circle: 'Friends', tableId: null, note: '' },
-          { name: 'Cousin Alyssa Wong', circle: "Bride's Family", tableId: null, note: '' },
-          { name: 'Cousin Ethan Chen', circle: "Groom's Family", tableId: null, note: '' }
-        ];
-
-        return list.map((g, idx) => ({
-          id: 'g_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
-          name: g.name,
-          circle: g.circle,
-          tableId: g.tableId,
-          note: g.note || ''
-        }));
-      }
-
-      // Application State
       let state = {
         event: {
           couple: 'Kevin & Cindy',
@@ -1323,15 +1274,67 @@
         tables: createDefaultTables(),
         guests: []
       };
+
       let activeRange = '1-10';
-      let activeCenterTab = 'tables'; // 'tables' | 'floorplan'
+      let activeCenterTab = 'tables';
       let selectedZoneId = null;
       let draggedGuestId = null;
       let editingGuestId = null;
 
-      // Load state from URL hash or localStorage
-      function initState() {
+      function normalizeState(raw) {
+        const defaultTables = createDefaultTables();
+        const incomingTables = Array.isArray(raw.tables) ? raw.tables : [];
+        const mergedTables = defaultTables.map(dt => {
+          const found = incomingTables.find(it => Number(it.id) === dt.id);
+          return found ? {
+            id: dt.id,
+            label: found.label || dt.label,
+            capacity: Number(found.capacity) || SEATS_PER_TABLE,
+            x: typeof found.x === 'number' ? found.x : dt.x,
+            y: typeof found.y === 'number' ? found.y : dt.y
+          } : dt;
+        });
+
+        return {
+          event: {
+            couple: (raw.event && raw.event.couple) || 'Kevin & Cindy',
+            date: (raw.event && raw.event.date) || 'January 9, 2027',
+            venue: (raw.event && raw.event.venue) || 'Grand Banquet Ballroom (60 Tables)'
+          },
+          landmarks: Array.isArray(raw.landmarks) ? raw.landmarks : createDefaultLandmarks(),
+          tables: mergedTables,
+          guests: Array.isArray(raw.guests) ? raw.guests.map((g, i) => ({
+            id: g.id || ('g_' + i + '_' + Math.random().toString(36).slice(2, 6)),
+            name: String(g.name || 'Guest'),
+            circle: g.circle || 'Friends',
+            tableId: g.tableId ? Number(g.tableId) : null,
+            note: g.note || ''
+          })) : []
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Load state from URL hash (#z= compressed or #data= legacy) or localStorage
+      async function initState() {
         const hash = window.location.hash || '';
+        const zMatch = hash.match(/z=([^&]+)/);
+        if (zMatch && zMatch[1]) {
+          try {
+            const unpacked = await unpackCompactState(zMatch[1]);
+            if (unpacked) {
+              state = normalizeState(unpacked);
+              saveState();
+              refreshAll();
+              return;
+            }
+          } catch (e) {}
+        }
+
         const match = hash.match(/data=([^&]+)/);
         if (match && match[1]) {
           try {
@@ -1339,6 +1342,7 @@
             if (decoded && Array.isArray(decoded.tables) && Array.isArray(decoded.guests)) {
               state = normalizeState(decoded);
               saveState();
+              refreshAll();
               return;
             }
           } catch (e) {}
@@ -1350,43 +1354,170 @@
             const parsed = JSON.parse(saved);
             if (parsed && Array.isArray(parsed.tables) && Array.isArray(parsed.guests)) {
               state = normalizeState(parsed);
+              refreshAll();
               return;
             }
           }
         } catch (e) {}
 
-        state.guests = createSampleGuests();
+        state.guests = [];
         saveState();
+        refreshAll();
       }
 
-      function normalizeState(raw) {
-        const defaultTables = createDefaultTables();
-        const tables = (raw.tables || defaultTables).map((t, idx) => {
-          const fallback = defaultTables[idx] || { x: 80, y: 260, capacity: SEATS_PER_TABLE };
-          return {
-            id: t.id,
-            label: t.label || `Table ${t.id}`,
-            capacity: t.capacity || SEATS_PER_TABLE,
-            x: typeof t.x === 'number' ? t.x : fallback.x,
-            y: typeof t.y === 'number' ? t.y : fallback.y
-          };
+      // Compact Delta + Deflate URL Encoder/Decoder (shrinks URL by ~85-90%)
+      const CIRCLES = ['VIP / Elders', "Bride's Family", "Groom's Family", "Parents' Guests", 'Wedding Party', 'Friends'];
+
+      function toBase64Url(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function fromBase64Url(str) {
+        const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function packCompactState() {
+        const defaults = createDefaultTables();
+        // Store only tables whose label, capacity, or x/y position differs from defaults
+        const changedTables = [];
+        state.tables.forEach((t, idx) => {
+          const d = defaults[idx];
+          if (!d || t.label !== d.label || t.capacity !== d.capacity || t.x !== d.x || t.y !== d.y) {
+            changedTables.push([t.id, t.label, t.capacity, t.x, t.y]);
+          }
         });
+
+        // Pack guests as compact tuples: [name, circleIdxOrStr, tableIdOr0, note]
+        const compactGuests = state.guests.map(g => {
+          const cIdx = CIRCLES.indexOf(g.circle);
+          const circleVal = cIdx !== -1 ? cIdx : g.circle;
+          const row = [g.name, circleVal, g.tableId || 0];
+          if (g.note) row.push(g.note);
+          return row;
+        });
+
+        const payload = {
+          e: [state.event.couple, state.event.date, state.event.venue],
+          l: state.landmarks,
+          t: changedTables,
+          g: compactGuests
+        };
+
+        const jsonBytes = new TextEncoder().encode(JSON.stringify(payload));
+        if (typeof CompressionStream !== 'undefined') {
+          const cs = new CompressionStream('deflate-raw');
+          const writer = cs.writable.getWriter();
+          writer.write(jsonBytes);
+          writer.close();
+          const compressedBuf = await new Response(cs.readable).arrayBuffer();
+          return '1.' + toBase64Url(new Uint8Array(compressedBuf));
+        }
+        return '0.' + toBase64Url(jsonBytes);
+      }
+
+      async function unpackCompactState(token) {
+        const dotIdx = token.indexOf('.');
+        const mode = dotIdx !== -1 ? token.slice(0, dotIdx) : '0';
+        const rawBytes = fromBase64Url(dotIdx !== -1 ? token.slice(dotIdx + 1) : token);
+
+        let jsonStr = '';
+        if (mode === '1' && typeof DecompressionStream !== 'undefined') {
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const decompressedBuf = await new Response(ds.readable).arrayBuffer();
+          jsonStr = new TextDecoder().decode(decompressedBuf);
+        } else {
+          jsonStr = new TextDecoder().decode(rawBytes);
+        }
+
+        const p = JSON.parse(jsonStr);
+        const tables = createDefaultTables();
+        (p.t || []).forEach(ct => {
+          const target = tables.find(t => t.id === ct[0]);
+          if (target) {
+            target.label = ct[1];
+            target.capacity = ct[2];
+            target.x = ct[3];
+            target.y = ct[4];
+          }
+        });
+
+        const guests = (p.g || []).map((cg, idx) => ({
+          id: 'g_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+          name: cg[0],
+          circle: typeof cg[1] === 'number' ? (CIRCLES[cg[1]] || 'Friends') : cg[1],
+          tableId: cg[2] ? Number(cg[2]) : null,
+          note: cg[3] || ''
+        }));
+
         return {
           event: {
-            couple: (raw.event && raw.event.couple) || 'Kevin & Cindy',
-            date: (raw.event && raw.event.date) || 'January 9, 2027',
-            venue: (raw.event && raw.event.venue) || 'Grand Banquet Ballroom (60 Tables)'
+            couple: (p.e && p.e[0]) || 'Kevin & Cindy',
+            date: (p.e && p.e[1]) || 'January 9, 2027',
+            venue: (p.e && p.e[2]) || 'Grand Banquet Ballroom (60 Tables)'
           },
-          landmarks: Array.isArray(raw.landmarks) && raw.landmarks.length ? raw.landmarks : createDefaultLandmarks(),
+          landmarks: p.l || createDefaultLandmarks(),
           tables: tables,
-          guests: raw.guests || []
+          guests: guests
         };
       }
-
-      function saveState() {
+      // Shareable URL Link (Compact Compressed + Clean Link Modal)
+      document.getElementById('btn-share-link').addEventListener('click', async () => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+          const packed = await packCompactState();
+          const baseUrl = window.location.href.split('#')[0];
+          const shareUrl = baseUrl + '#z=' + packed;
+          window.history.replaceState(null, '', '#z=' + packed);
+
+          document.getElementById('share-full-url').value = shareUrl;
+          document.getElementById('share-clean-url').value = baseUrl;
+          document.getElementById('share-char-count').textContent = `${shareUrl.length} chars`;
+          document.getElementById('share-modal').classList.add('open');
+
+          copyTextSafe(shareUrl, 'Compressed share link copied!');
+        } catch (err) {
+          showToast('Use Export CSV to share large lists');
+        }
+      });
+
+      document.getElementById('btn-copy-full-url').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('share-full-url').value, 'Compressed layout link copied!');
+      });
+
+      document.getElementById('btn-copy-clean-url').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('share-clean-url').value, 'Clean hosted URL copied!');
+      });
+
+      document.getElementById('btn-share-close').addEventListener('click', () => {
+        document.getElementById('share-modal').classList.remove('open');
+      });
+
+      function copyTextSafe(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg || 'Link copied!');
       }
 
       function showToast(msg) {
@@ -2115,13 +2246,13 @@
         refreshAll();
         showToast('Cleared all guests (60 tables ready)');
       });
-
-      document.getElementById('btn-load-sample').addEventListener('click', () => {
-        if (state.guests.length > 0 && !confirm('Replace current guest list with the sample banquet guests?')) return;
-        state.guests = createSampleGuests();
+      // Clear All
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (!confirm('Remove all guests and keep the 60 empty tables?')) return;
+        state.guests = [];
         saveState();
         refreshAll();
-        showToast('Loaded sample banquet guests');
+        showToast('Cleared all guests (60 tables ready)');
       });
 
       // CSV Export & Import
@@ -2184,35 +2315,6 @@
         reader.readAsText(file);
         e.target.value = '';
       });
-
-      // Shareable URL Link
-      document.getElementById('btn-share-link').addEventListener('click', () => {
-        try {
-          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-          const shareUrl = window.location.href.split('#')[0] + '#data=' + encoded;
-          window.history.replaceState(null, '', '#data=' + encoded);
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(() => {
-              showToast('Shareable link copied to clipboard!');
-            }).catch(() => fallbackCopy(shareUrl));
-          } else {
-            fallbackCopy(shareUrl);
-          }
-        } catch (err) {
-          showToast('Use Export CSV to share large lists');
-        }
-      });
-
-      function fallbackCopy(text) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showToast('Shareable link copied!');
-      }
 
       // Mode Switching: Tables Grid vs Floor Plan Map vs Day-Of Guest Lookup
       const plannerView = document.getElementById('planner-view');
@@ -2297,7 +2399,6 @@
 
       // Initialize App
       initState();
-      refreshAll();
     })();
   </script>
 </body>
