@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin &amp; Cindy · Wedding Banquet Seating Planner</title>
+  <style>
+    :root {
+      --bg-page: #faf7f0;
+      --bg-surface: #fffdf9;
+      --bg-soft: #f2f6fa;
+      --primary: #4f79a8;
+      --primary-hover: #3d628c;
+      --primary-light: #e3edf7;
+      --accent-blue: #6e98c4;
+      --accent-blue-light: #eaf2fa;
+      --cream-accent: #f3ede0;
+      --navy: #243852;
+      --text-main: #243447;
+      --text-muted: #5d6e82;
+      --border: #dcd5c7;
+      --border-strong: #b6cbe0;
+      --danger: #c84b4b;
+      --success: #4f79a8;
+      --shadow-sm: 0 2px 8px rgba(36, 56, 82, 0.05);
+      --shadow-md: 0 8px 24px rgba(79, 121, 168, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #fffdf9 0%, #f6f2e8 50%, #e7f0f8 100%);
+      border-bottom: 1.5px solid var(--border-strong);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .monogram {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 1.5px solid var(--border-strong);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(79, 121, 168, 0.14);
+      flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .monogram img, .lookup-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .monogram-fallback {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .lookup-logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 1.5px solid var(--border-strong);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editable-inline {
+      cursor: text;
+      border-bottom: 1px dashed transparent;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+
+    .editable-inline:hover, .editable-inline:focus {
+      background: #fffdf9;
+      border-bottom-color: var(--primary);
+      outline: none;
+    }
+
+    .brand-date {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fffdf9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e8f3ec;
+      color: #24573a;
+      border: 1px solid #b5d6c1;
+      white-space: nowrap;
+    }
+
+    .sync-badge.syncing {
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      border-color: var(--border-strong);
+    }
+
+    .sync-badge.offline {
+      background: #f5f2eb;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--cream-accent);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fffdf9;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fffdf9;
+    }
+
+    .btn-accent {
+      background: var(--accent-blue);
+      color: #fffdf9;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #ecc8c5;
+      background: #fdf6f5;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--cream-accent);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fffdf9;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .input, .select, .textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      background: #fffdf9;
+      color: var(--text-main);
+      font-family: inherit;
+      max-width: 100%;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 121, 168, 0.16);
+    }
+
+    .main-container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .planner-layout > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .planner-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quick-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-add-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-add-row .select,
+    .quick-add-row .input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .unassigned-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .guest-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f9f6ee;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .guest-chip:hover {
+      border-color: var(--primary);
+      background: #fffdf9;
+    }
+
+    .guest-chip.selected-guest {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+    }
+
+    .guest-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-table-select {
+      padding: 2px 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fffdf9;
+      color: var(--navy);
+      cursor: pointer;
+      max-width: 72px;
+    }
+
+    .bulk-select-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      font-size: 0.78rem;
+    }
+
+    .guest-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .guest-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 600;
+      background: var(--cream-accent);
+      color: var(--navy);
+    }
+
+    .badge-Elders { background: #36567a; color: #fffdf9; }
+    .badge-Bride { background: #dce8f5; color: #2d4c6e; }
+    .badge-Groom { background: #e5eff9; color: #3a608a; }
+    .badge-Parents { background: #f3ede0; color: #524838; border: 1px solid #dcd1bc; }
+    .badge-Party { background: #cfe0f2; color: #243852; }
+    .badge-Friends { background: #eef3f8; color: #475a70; }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fffdf9;
+      border-color: var(--primary);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .banquet-table-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .banquet-table-card.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .banquet-table-card.table-full {
+      border-color: var(--border-strong);
+      background: #f5f8fc;
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cream-accent);
+    }
+
+    .table-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .round-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--navy) 100%);
+      color: #fffdf9;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .table-label-input {
+      border: 1px solid transparent;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+      padding: 3px 6px;
+      border-radius: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .table-label-input:hover, .table-label-input:focus {
+      background: #f7f3ea;
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .seat-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .seat-pill.full {
+      background: #d3e3f3;
+      color: #243852;
+    }
+
+    .seat-pill.over {
+      background: #fae6e4;
+      color: #a63737;
+    }
+
+    .seat-slots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      align-content: start;
+    }
+
+    @media (max-width: 480px) {
+      .seat-slots {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Fix for overlapping guest cards inside 2-column table slots */
+    .seat-slots .guest-chip {
+      padding: 8px 8px 6px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 6px;
+      align-items: start;
+      overflow: hidden;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .seat-slots .guest-check {
+      margin-top: 2px;
+    }
+
+    .seat-slots .guest-info {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .seat-slots .guest-name {
+      font-size: 0.81rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seat-slots .guest-actions,
+    .seat-slots .guest-chip > div:last-child {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(220, 213, 199, 0.55);
+      min-width: 0;
+      width: 100%;
+    }
+
+    .seat-slots .quick-table-select {
+      flex: 1 1 auto;
+      max-width: 68px;
+      min-width: 0;
+    }
+
+    .open-seat-slot {
+      border: 1px dashed #b6cbe0;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #6b7d91;
+      text-align: center;
+      background: #faf7f0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+    }
+
+    .open-seat-slot:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      background: var(--primary-light);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floorplan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .floorplan-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f3efe6;
+    }
+
+    .floorplan-canvas {
+      position: relative;
+      width: 1120px;
+      height: 820px;
+      background-color: #fffdf9;
+      background-image:
+        linear-gradient(to right, rgba(79, 121, 168, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 121, 168, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      user-select: none;
+    }
+
+    .fp-landmark {
+      position: absolute;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 10px;
+      cursor: grab;
+      z-index: 4;
+    }
+
+    .fp-table {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 2px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: grab;
+      z-index: 5;
+      padding: 3px;
+    }
+
+    .fp-table.full {
+      background: var(--primary-light);
+      border-color: var(--navy);
+    }
+
+    .fp-table.selected-item, .fp-landmark.selected-item {
+      box-shadow: 0 0 0 3px rgba(79, 121, 168, 0.35), var(--shadow-md);
+      z-index: 9;
+    }
+
+    .fp-table-num { font-weight: 800; font-size: 0.78rem; color: var(--navy); }
+    .fp-table-count { font-size: 0.65rem; font-weight: 700; color: var(--primary); }
+    .fp-table-lbl { font-size: 0.56rem; color: var(--text-muted); max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .fp-inspector {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f8f5ed;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lookup-wrapper {
+      max-width: 820px;
+      margin: 20px auto;
+    }
+
+    .lookup-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lookup-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #faf7f0;
+      margin: 14px 0;
+    }
+
+    .lookup-result-item {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #faf7f0;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .lookup-result-item.active-result {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .lookup-table-badge {
+      background: var(--primary);
+      color: #fffdf9;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .lookup-map-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border-strong);
+      text-align: left;
+    }
+
+    .lookup-map-canvas {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background-color: #fffdf9;
+      background-image:
+        linear-gradient(to right, rgba(79, 121, 168, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 121, 168, 0.07) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .lookup-map-canvas { height: 440px; }
+    }
+
+    .lookup-mini-lm {
+      position: absolute;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .lookup-mini-table {
+      position: absolute;
+      border-radius: 50%;
+      background: #fffdf9;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.64rem;
+      font-weight: 700;
+      transform: translate(-50%, -50%);
+    }
+
+    .lookup-mini-table.target-table {
+      background: var(--primary);
+      border: 3px solid #fffdf9;
+      color: #fffdf9;
+      font-size: 0.85rem;
+      z-index: 15;
+      box-shadow: 0 0 0 4px rgba(79, 121, 168, 0.35);
+      animation: pulseTable 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseTable {
+      0%, 100% { transform: translate(-50%, -50%) scale(1.18); }
+      50% { transform: translate(-50%, -50%) scale(1.38); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 56, 82, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: #fffdf9;
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fffdf9;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="monogram" id="monogram-trigger" title="Click to upload logo">
+          <span class="monogram-fallback">C&amp;K</span>
+        </div>
+        <div>
+          <h1>
+            <span id="event-couple" class="editable-inline" contenteditable="true" spellcheck="false">Kevin &amp; Cindy</span>
+            <span id="event-date" class="brand-date editable-inline" contenteditable="true" spellcheck="false">January 9, 2027</span>
+          </h1>
+          <p id="event-venue" class="editable-inline" contenteditable="true" spellcheck="false">Panda King Ballroom · 10 Guests Per Round Table</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="cloud-sync-badge" class="sync-badge offline">
+          <span class="sync-dot"></span>
+          <span id="cloud-sync-text">Connecting...</span>
+        </span>
+
+        <div class="mode-switch" role="tablist">
+          <button id="btn-mode-planner" class="mode-btn active" type="button">Tables Grid</button>
+          <button id="btn-mode-floorplan" class="mode-btn" type="button">Floor Plan Map</button>
+          <button id="btn-mode-lookup" class="mode-btn" type="button">Day-Of Lookup</button>
+        </div>
+
+        <button id="btn-import-csv" class="btn btn-primary" type="button">Import CSV</button>
+        <button id="btn-export-csv" class="btn" type="button">Export CSV</button>
+        <button id="btn-undo" class="btn" type="button" disabled>↩ Undo</button>
+        <button id="btn-share-link" class="btn btn-accent" type="button">Share Link</button>
+        <button id="btn-clear-all" class="btn btn-danger" type="button">Clear All</button>
+
+        <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden">
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="stats-bar">
+      <div class="stat-card"><div class="stat-label">Total Guests</div><div id="stat-total" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">Seated</div><div id="stat-seated" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">Unassigned</div><div id="stat-unassigned" class="stat-value">0</div></div>
+      <div class="stat-card"><div class="stat-label">Open Seats</div><div id="stat-open" class="stat-value">270 / 270</div></div>
+      <div class="stat-card"><div class="stat-label">Active Tables</div><div id="stat-tables" class="stat-value">0 / 27</div></div>
+    </section>
+
+    <section id="view-planner" class="planner-layout">
+      <aside class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Unassigned Guests (<span id="unassigned-count">0</span>)</h2>
+          <button id="btn-bulk-paste" class="btn btn-sm" type="button">+ Bulk Paste</button>
+        </div>
+
+        <form id="quick-add-form" class="quick-add-form">
+          <input id="add-name" class="input" type="text" placeholder="Guest full name..." required>
+          <div class="quick-add-row">
+            <select id="add-circle" class="select">
+              <option value="Bride">Bride's Family</option>
+              <option value="Groom">Groom's Family</option>
+              <option value="Elders">Elders</option>
+              <option value="Parents">Parents' Guests</option>
+              <option value="Party">Wedding Party</option>
+              <option value="Friends">Friends</option>
+            </select>
+            <select id="add-table" class="select"></select>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input id="add-note" class="input" type="text" placeholder="Note (e.g. Vegetarian, Nickname)" style="flex:1; min-width:0;">
+            <button class="btn btn-primary" type="submit">+ Add</button>
+          </div>
+        </form>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+          <input id="search-input" class="input" type="search" placeholder="Search guests, notes, or table #...">
+          <select id="filter-circle" class="select">
+            <option value="ALL">All Circles</option>
+            <option value="Bride">Bride's Family</option>
+            <option value="Groom">Groom's Family</option>
+            <option value="Elders">Elders</option>
+            <option value="Parents">Parents' Guests</option>
+            <option value="Party">Wedding Party</option>
+            <option value="Friends">Friends</option>
+          </select>
+        </div>
+
+        <div id="bulk-select-bar" class="bulk-select-bar hidden">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong id="bulk-selected-count" style="color:var(--navy);">0 selected</strong>
+            <button id="btn-select-family" class="btn btn-sm" type="button" style="padding:3px 7px; font-size:0.72rem;">+ Same Last Name</button>
+            <button id="btn-clear-selection" class="btn btn-sm" type="button" style="padding:3px 7px; font-size:0.72rem;">Clear</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px; width:100%; margin-top:4px;">
+            <select id="bulk-assign-table" class="select" style="flex:1; min-width:0; padding:4px 8px; font-size:0.78rem;"></select>
+            <button id="btn-bulk-assign-go" class="btn btn-primary btn-sm" type="button">Seat Group</button>
+          </div>
+        </div>
+
+        <div id="unassigned-list" class="unassigned-list"></div>
+      </aside>
+
+      <div>
+        <div id="subview-grid">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div id="section-tabs" class="section-tabs"></div>
+            <div class="toolbar-group">
+              <button id="btn-add-table-main" class="btn btn-primary btn-sm" type="button">+ Add Table</button>
+              <button id="btn-remove-table-main" class="btn btn-sm" type="button">− Remove Table</button>
+              <button id="btn-reset-27" class="btn btn-sm" type="button">Reset 27 Tables</button>
+            </div>
+          </div>
+          <div id="tables-grid" class="tables-grid"></div>
+        </div>
+
+        <div id="subview-floorplan" class="panel hidden">
+          <div class="floorplan-toolbar">
+            <div>
+              <h2 class="panel-title">Ballroom Floor Plan (<span id="fp-table-count-label">27</span> Round Tables)</h2>
+              <p style="font-size:0.8rem; color:var(--text-muted);">Drag tables/zones to arrange room, or click a table to edit or swap it.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-fp-add-table" class="btn btn-primary btn-sm" type="button">+ Add Table</button>
+              <button id="btn-fp-remove-table" class="btn btn-sm" type="button">− Remove Table</button>
+              <button id="btn-add-landmark" class="btn btn-sm" type="button">+ Add Zone / Bar</button>
+              <button id="btn-reset-floorplan" class="btn btn-sm" type="button">Reset Layout</button>
+            </div>
+          </div>
+          <div class="floorplan-scroll">
+            <div id="floorplan-canvas" class="floorplan-canvas"></div>
+          </div>
+          <div id="fp-inspector" class="fp-inspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-lookup" class="lookup-wrapper hidden">
+      <div class="lookup-card">
+        <div class="lookup-logo"><span class="monogram-fallback" style="font-size:1.6rem;">C&amp;K</span></div>
+        <h2 style="font-family: Georgia, serif; font-size: 1.55rem; color: var(--navy);">
+          Welcome to <span id="lookup-couple-label">Kevin &amp; Cindy's</span> Wedding
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+          <span id="lookup-date-label">January 9, 2027</span> · Find Your Seat &amp; Table Location
+        </p>
+        <input id="lookup-search" class="lookup-input" type="search" placeholder="Type your name or nickname..." autocomplete="off">
+        <div id="lookup-results"></div>
+        <div id="lookup-map-section" class="lookup-map-box hidden">
+          <strong id="lookup-map-heading" style="font-size:1rem; color:var(--primary);">Table Location</strong>
+          <p id="lookup-map-sub" style="font-size:0.8rem; color:var(--text-muted);"></p>
+          <div id="lookup-map-canvas" class="lookup-map-canvas"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Swap / Move Entire Table -->
+  <div id="modal-swap" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="panel-title">Move or Swap Entire Table</h3>
+        <button id="btn-close-swap" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p id="swap-summary" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;"></p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label style="font-size:0.8rem; font-weight:600;">Target Table</label>
+          <select id="swap-target-table" class="select" style="width:100%; margin-top:4px;"></select>
+        </div>
+      </div>
+      <div class="modal-footer" style="flex-wrap:wrap; justify-content:space-between;">
+        <button id="btn-move-guests-only" class="btn" type="button">Move Guests Only</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-cancel-swap" class="btn" type="button">Cancel</button>
+          <button id="btn-confirm-swap" class="btn btn-primary" type="button">Swap Both Tables</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bulk Paste -->
+  <div id="modal-bulk" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="panel-title">Bulk Paste Guest List</h3>
+        <button id="btn-close-bulk" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:8px;">
+        One guest per line. Optional comma format: <code>Name, Table #, Note</code>
+      </p>
+      <select id="bulk-circle" class="select" style="width:100%; margin-bottom:8px;">
+        <option value="Bride">Bride's Family</option>
+        <option value="Groom">Groom's Family</option>
+        <option value="Elders">Elders</option>
+        <option value="Parents">Parents' Guests</option>
+        <option value="Party">Wedding Party</option>
+        <option value="Friends">Friends</option>
+      </select>
+      <textarea id="bulk-textarea" class="textarea" rows="7" style="width:100%;" placeholder="Uncle Jimmy, 1, Nickname: Ah-Fook&#10;Auntie Lily, 1, Vegetarian"></textarea>
+      <div class="modal-footer">
+        <button id="btn-cancel-bulk" class="btn" type="button">Cancel</button>
+        <button id="btn-confirm-bulk" class="btn btn-primary" type="button">Add Guests</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Guest -->
+  <div id="modal-edit" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="panel-title">Edit Guest Details</h3>
+        <button id="btn-close-edit" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <input type="hidden" id="edit-id">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label style="font-size:0.8rem; font-weight:600;">Guest Name</label>
+          <input id="edit-name" class="input" type="text" style="width:100%; margin-top:4px;">
+        </div>
+        <div class="quick-add-row">
+          <div>
+            <label style="font-size:0.8rem; font-weight:600;">Circle</label>
+            <select id="edit-circle" class="select" style="width:100%; margin-top:4px;">
+              <option value="Bride">Bride's Family</option>
+              <option value="Groom">Groom's Family</option>
+              <option value="Elders">Elders</option>
+              <option value="Parents">Parents' Guests</option>
+              <option value="Party">Wedding Party</option>
+              <option value="Friends">Friends</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.8rem; font-weight:600;">Assigned Table</label>
+            <select id="edit-table" class="select" style="width:100%; margin-top:4px;"></select>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.8rem; font-weight:600;">Note / Nickname / Dietary</label>
+          <input id="edit-note" class="input" type="text" style="width:100%; margin-top:4px;" placeholder="e.g. Vegetarian, High chair, Nickname">
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button id="btn-delete-guest" class="btn btn-danger" type="button">Delete</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-cancel-edit" class="btn" type="button">Cancel</button>
+          <button id="btn-save-edit" class="btn btn-primary" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Share Link -->
+  <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="panel-title">Share Live Seating Chart</h3>
+        <button id="btn-close-share" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+        Send this link to Kevin &amp; Cindy. Any edits automatically sync across all devices.
+      </p>
+      <input id="live-room-url-input" class="input" type="text" readonly style="width:100%; margin-bottom:10px; font-weight:600;">
+      <div class="modal-footer">
+        <button id="btn-copy-live-room" class="btn btn-primary" type="button">Copy Live Link</button>
+        <button id="btn-done-share" class="btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 id="confirm-title" class="panel-title">Confirm</h3>
+        <button id="btn-close-confirm" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p id="confirm-message" style="font-size:0.88rem; color:var(--text-muted);"></p>
+      <div class="modal-footer">
+        <button id="btn-cancel-confirm" class="btn" type="button">Cancel</button>
+        <button id="btn-ok-confirm" class="btn btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_TABLE_COUNT = 27;
+    const SEATS_PER_TABLE = 10;
+    const CIRCLES = ["Bride", "Groom", "Elders", "Parents", "Party", "Friends"];
+    const CIRCLE_LABELS = {
+      Elders: "Elders", Bride: "Bride's Family", Groom: "Groom's Family",
+      Parents: "Parents' Guests", Party: "Wedding Party", Friends: "Friends"
+    };
+    const appId = typeof __app_id !== "undefined" ? __app_id : "kevin-cindy-wedding-2027";
+    const CHART_ROOM_ID = new URLSearchParams(window.location.search).get("chart") || "kevin-cindy-main";
+
+    let db = null, auth = null, currentUser = null, cloudDocRef = null;
+    let isApplyingRemoteUpdate = false, cloudSaveTimer = null;
+    let undoStack = [];
+    let activeMode = "planner", activeTab = "1-10", searchQuery = "", circleFilter = "ALL";
+    let selectedGuestIds = new Set(), draggedGuestIds = [];
+    let selectedFpItem = null, activeLookupGuestId = null, swapSourceTableId = null;
+
+    function createDefaultTables(count = DEFAULT_TABLE_COUNT) {
+      return Array.from({ length: count }, (_, i) => {
+        const id = i + 1;
+        return { id, label: "", x: 60 + (i % 10) * 102, y: 175 + Math.floor(i / 10) * 94 };
+      });
+    }
+
+    function createDefaultLandmarks() {
+      return [
+        { id: "lm_dance", title: "Dance Floor", subtitle: "Center Reception", x: 430, y: 20, w: 260, h: 120 },
+        { id: "lm_entrance", title: "Grand Ballroom Entrance", subtitle: "Welcome & Guestbook", x: 430, y: 745, w: 260, h: 52 }
+      ];
+    }
+
+    let state = {
+      meta: { couple: "Kevin & Cindy", date: "January 9, 2027", venue: "Panda King Ballroom · 10 Guests Per Round Table" },
+      tables: createDefaultTables(),
+      landmarks: createDefaultLandmarks(),
+      guests: []
+    };
+
+    function uid() { return "g_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function setSyncBadge(mode, text) {
+      const badge = document.getElementById("cloud-sync-badge");
+      badge.className = "sync-badge" + (mode === "live" ? "" : " " + mode);
+      document.getElementById("cloud-sync-text").textContent = text;
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(JSON.stringify(state));
+      if (undoStack.length > 30) undoStack.shift();
+      document.getElementById("btn-undo").disabled = undoStack.length === 0;
+    }
+
+    function performUndo() {
+      if (!undoStack.length) return;
+      state = JSON.parse(undoStack.pop());
+      selectedGuestIds.clear();
+      saveState();
+      renderAll();
+      document.getElementById("btn-undo").disabled = undoStack.length === 0;
+      showToast("Undid last change");
+    }
+
+    function saveState() {
+      if (isApplyingRemoteUpdate || !currentUser || !cloudDocRef) return;
+      setSyncBadge("syncing", "Saving...");
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(async () => {
+        try {
+          await setDoc(cloudDocRef, {
+            meta: state.meta,
+            tables: state.tables,
+            landmarks: state.landmarks,
+            guestsJson: JSON.stringify(state.guests),
+            updatedAt: Date.now()
+          });
+          setSyncBadge("live", "Live Synced");
+        } catch (err) {
+          console.error(err);
+          setSyncBadge("offline", "Sync Error");
+        }
+      }, 280);
+    }
+
+    async function initCloudSync() {
+      try {
+        const cfg = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : {
+          apiKey: "AIzaSyC-Z0L9a4Rr1v96Svwn2OdWkye-vQTHTCk",
+          authDomain: "kcseatingchart.firebaseapp.com",
+          projectId: "kcseatingchart",
+          storageBucket: "kcseatingchart.firebasestorage.app",
+          messagingSenderId: "785393400582",
+          appId: "1:785393400582:web:c36c8af18d0c7b1bda7c87"
+        };
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        cloudDocRef = doc(db, "artifacts", appId, "public", "data", "seatingCharts", CHART_ROOM_ID);
+        onSnapshot(cloudDocRef, (snap) => {
+          if (!snap.exists()) { setSyncBadge("live", "Live Ready"); return; }
+          const d = snap.data();
+          isApplyingRemoteUpdate = true;
+          if (d.meta) state.meta = d.meta;
+          if (Array.isArray(d.tables)) state.tables = d.tables;
+          if (Array.isArray(d.landmarks)) state.landmarks = d.landmarks;
+          if (d.guestsJson) state.guests = JSON.parse(d.guestsJson);
+          renderAll();
+          isApplyingRemoteUpdate = false;
+          setSyncBadge("live", "Live Synced");
+        }, () => setSyncBadge("offline", "Sync Error"));
+      } catch (e) {
+        setSyncBadge("offline", "Single-Session Mode");
+      }
+    }
+
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = msg;
+      const m = document.getElementById("modal-confirm");
+      m.classList.remove("hidden");
+      const oldBtn = document.getElementById("btn-ok-confirm");
+      const newBtn = oldBtn.cloneNode(true);
+      oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+      newBtn.addEventListener("click", () => { m.classList.add("hidden"); onOk(); });
+    }
+
+    function openSwapModal(tableId) {
+      swapSourceTableId = tableId;
+      const src = state.tables.find((t) => t.id === tableId);
+      if (!src) return;
+      const count = state.guests.filter((g) => g.tableId === tableId).length;
+      document.getElementById("swap-summary").textContent = `Table ${tableId}${src.label ? " (" + src.label + ")" : ""} currently has ${count} guest(s). Choose another table:`;
+      const sel = document.getElementById("swap-target-table");
+      sel.innerHTML = "";
+      state.tables.filter((t) => t.id !== tableId).forEach((t) => {
+        const c = state.guests.filter((g) => g.tableId === t.id).length;
+        const opt = document.createElement("option");
+        opt.value = String(t.id);
+        opt.textContent = `Table ${t.id} (${c}/${SEATS_PER_TABLE})${t.label ? " · " + t.label : ""}`;
+        sel.appendChild(opt);
+      });
+      document.getElementById("modal-swap").classList.remove("hidden");
+    }
+
+    function assignGuestsToTable(ids, tableId) {
+      const targets = state.guests.filter((g) => ids.includes(g.id));
+      if (!targets.length) return;
+      pushUndoSnapshot();
+      targets.forEach((g) => { g.tableId = tableId; });
+      selectedGuestIds.clear();
+      saveState();
+      renderAll();
+      showToast(tableId === null ? `Moved ${targets.length} to Unassigned` : `Seated ${targets.length} at Table ${tableId}`);
+    }
+
+    function populateTableDropdowns() {
+      ["add-table", "edit-table", "bulk-assign-table"].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const cur = sel.value;
+        sel.innerHTML = id === "bulk-assign-table" ? `<option value="">Move to Unassigned</option>` : `<option value="">Unassigned</option>`;
+        state.tables.forEach((t) => {
+          const c = state.guests.filter((g) => g.tableId === t.id).length;
+          const opt = document.createElement("option");
+          opt.value = String(t.id);
+          opt.textContent = `Table ${t.id} (${c}/${SEATS_PER_TABLE})${t.label ? " · " + t.label : ""}`;
+          sel.appendChild(opt);
+        });
+        if (cur) sel.value = cur;
+      });
+    }
+
+    function matchesFilters(g) {
+      if (circleFilter !== "ALL" && g.circle !== circleFilter) return false;
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        return g.name.toLowerCase().includes(q) || (g.note && g.note.toLowerCase().includes(q)) || (g.tableId !== null && (`table ${g.tableId}`.includes(q) || String(g.tableId) === q));
+      }
+      return true;
+    }
+
+    function createGuestChip(g, showUnseat) {
+      const chip = document.createElement("div");
+      chip.className = "guest-chip" + (selectedGuestIds.has(g.id) ? " selected-guest" : "");
+      chip.draggable = true;
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.className = "guest-check"; cb.checked = selectedGuestIds.has(g.id);
+      cb.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (cb.checked) selectedGuestIds.add(g.id); else selectedGuestIds.delete(g.id);
+        renderAll();
+      });
+
+      const info = document.createElement("div");
+      info.className = "guest-info";
+      info.innerHTML = `<div class="guest-name">${g.name}</div><div class="guest-meta"><span class="badge badge-${g.circle}">${CIRCLE_LABELS[g.circle] || g.circle}</span>${g.note ? `<span>· ${g.note}</span>` : ""}</div>`;
+
+      const acts = document.createElement("div");
+      acts.style.display = "flex"; acts.style.alignItems = "center"; acts.style.gap = "4px";
+
+      const qs = document.createElement("select");
+      qs.className = "quick-table-select";
+      qs.innerHTML = `<option value="">T#</option>` + state.tables.map((t) => `<option value="${t.id}" ${g.tableId === t.id ? "selected" : ""}>T${t.id}</option>`).join("");
+      qs.addEventListener("click", (e) => e.stopPropagation());
+      qs.addEventListener("change", (e) => { e.stopPropagation(); assignGuestsToTable([g.id], e.target.value ? Number(e.target.value) : null); });
+      acts.appendChild(qs);
+
+      const eb = document.createElement("button");
+      eb.type = "button"; eb.className = "btn btn-sm"; eb.style.padding = "2px 6px"; eb.textContent = "✎";
+      eb.addEventListener("click", (e) => {
+        e.stopPropagation();
+        populateTableDropdowns();
+        document.getElementById("edit-id").value = g.id;
+        document.getElementById("edit-name").value = g.name;
+        document.getElementById("edit-circle").value = g.circle;
+        document.getElementById("edit-table").value = g.tableId === null ? "" : String(g.tableId);
+        document.getElementById("edit-note").value = g.note || "";
+        document.getElementById("modal-edit").classList.remove("hidden");
+      });
+      acts.appendChild(eb);
+
+      if (showUnseat) {
+        const ub = document.createElement("button");
+        ub.type = "button"; ub.className = "btn btn-sm"; ub.style.padding = "2px 6px"; ub.textContent = "×";
+        ub.addEventListener("click", (e) => { e.stopPropagation(); assignGuestsToTable([g.id], null); });
+        acts.appendChild(ub);
+      }
+
+      chip.append(cb, info, acts);
+      chip.addEventListener("dragstart", (e) => {
+        draggedGuestIds = selectedGuestIds.has(g.id) ? Array.from(selectedGuestIds) : [g.id];
+        e.dataTransfer.setData("text/plain", JSON.stringify(draggedGuestIds));
+      });
+      return chip;
+    }
+
+    function renderTablesGrid() {
+      const tabsEl = document.getElementById("section-tabs");
+      tabsEl.innerHTML = "";
+      const ranges = [];
+      for (let s = 1; s <= state.tables.length; s += 10) {
+        const e = Math.min(s + 9, state.tables.length);
+        ranges.push({ id: `${s}-${e}`, label: `Tables ${s}–${e}`, start: s, end: e });
+      }
+      ranges.push({ id: "open", label: "Has Open Seats" });
+      ranges.forEach((r) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tab-btn" + (activeTab === r.id ? " active" : "");
+        b.textContent = r.label;
+        b.addEventListener("click", () => { activeTab = r.id; renderTablesGrid(); });
+        tabsEl.appendChild(b);
+      });
+
+      const grid = document.getElementById("tables-grid");
+      grid.innerHTML = "";
+      const curRange = ranges.find((r) => r.id === activeTab) || ranges[0];
+
+      state.tables.filter((t) => {
+        const members = state.guests.filter((g) => g.tableId === t.id);
+        if (activeTab === "open") return members.length < SEATS_PER_TABLE;
+        return t.id >= curRange.start && t.id <= curRange.end;
+      }).forEach((t) => {
+        const members = state.guests.filter((g) => g.tableId === t.id);
+        const card = document.createElement("article");
+        card.className = "banquet-table-card" + (members.length >= SEATS_PER_TABLE ? " table-full" : "");
+        card.addEventListener("dragover", (e) => { e.preventDefault(); card.classList.add("drag-over"); });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", (e) => {
+          e.preventDefault(); card.classList.remove("drag-over");
+          if (draggedGuestIds.length) assignGuestsToTable(draggedGuestIds, t.id);
+        });
+
+        const hdr = document.createElement("div"); hdr.className = "table-header";
+        hdr.innerHTML = `<div class="table-title-wrap"><div class="round-badge">${t.id}</div><input type="text" class="table-label-input" value="${t.label || ""}" placeholder="Optional group..."></div><div style="display:flex;align-items:center;gap:4px;"><button type="button" class="btn btn-sm btn-swap-tbl" style="padding:3px 7px;" title="Move or swap entire table">⇄</button><span class="seat-pill ${members.length >= SEATS_PER_TABLE ? "full" : ""}">${members.length}/${SEATS_PER_TABLE}</span></div>`;
+        hdr.querySelector(".table-label-input").addEventListener("change", (e) => { t.label = e.target.value.trim(); saveState(); populateTableDropdowns(); });
+        hdr.querySelector(".btn-swap-tbl").addEventListener("click", (e) => { e.stopPropagation(); openSwapModal(t.id); });
+        card.appendChild(hdr);
+
+        const slots = document.createElement("div"); slots.className = "seat-slots";
+        members.forEach((m) => slots.appendChild(createGuestChip(m, true)));
+        for (let i = members.length; i < SEATS_PER_TABLE; i++) {
+          const s = document.createElement("div"); s.className = "open-seat-slot";
+          s.textContent = selectedGuestIds.size ? `+ Seat ${selectedGuestIds.size}` : `Open Seat ${i + 1}`;
+          s.addEventListener("click", () => {
+            if (selectedGuestIds.size) assignGuestsToTable(Array.from(selectedGuestIds), t.id);
+            else { document.getElementById("add-table").value = String(t.id); document.getElementById("add-name").focus(); }
+          });
+          slots.appendChild(s);
+        }
+        card.appendChild(slots);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFloorPlan() {
+      const canvas = document.getElementById("floorplan-canvas");
+      canvas.innerHTML = "";
+      state.landmarks.forEach((lm) => {
+        const el = document.createElement("div"); el.className = "fp-landmark";
+        el.style.left = lm.x + "px"; el.style.top = lm.y + "px"; el.style.width = lm.w + "px"; el.style.height = lm.h + "px";
+        el.innerHTML = `<strong>${lm.title}</strong><span style="font-size:0.7rem;">${lm.subtitle || ""}</span>`;
+        canvas.appendChild(el);
+      });
+      state.tables.forEach((t) => {
+        const c = state.guests.filter((g) => g.tableId === t.id).length;
+        const el = document.createElement("div");
+        el.className = "fp-table" + (c >= SEATS_PER_TABLE ? " full" : "") + (selectedFpItem?.id === t.id ? " selected-item" : "");
+        el.style.left = t.x + "px"; el.style.top = t.y + "px";
+        el.innerHTML = `<div class="fp-table-num">T${t.id}</div><div class="fp-table-count">${c}/${SEATS_PER_TABLE}</div>${t.label ? `<div class="fp-table-lbl">${t.label}</div>` : ""}`;
+        el.addEventListener("click", () => { selectedFpItem = { type: "table", id: t.id }; renderFloorPlan(); });
+        canvas.appendChild(el);
+      });
+      const box = document.getElementById("fp-inspector");
+      if (selectedFpItem?.type === "table") {
+        const t = state.tables.find((x) => x.id === selectedFpItem.id);
+        box.innerHTML = `<strong>Table ${t.id} ${t.label ? "· " + t.label : ""}</strong><div class="toolbar-group"><button id="btn-fp-swap" class="btn btn-sm" type="button">⇄ Move / Swap</button><button id="btn-fp-done" class="btn btn-sm" type="button">Done</button></div>`;
+        box.querySelector("#btn-fp-swap").addEventListener("click", () => openSwapModal(t.id));
+        box.querySelector("#btn-fp-done").addEventListener("click", () => { selectedFpItem = null; renderFloorPlan(); });
+      } else {
+        box.innerHTML = `<span style="font-size:0.84rem; color:var(--text-muted);">Tap any table on the map to inspect or swap it.</span>`;
+      }
+    }
+
+    function renderLookupResults() {
+      const q = document.getElementById("lookup-search").value.trim().toLowerCase();
+      const res = document.getElementById("lookup-results");
+      res.innerHTML = "";
+      if (!q) { document.getElementById("lookup-map-section").classList.add("hidden"); return; }
+      const matches = state.guests.filter((g) => g.name.toLowerCase().includes(q) || (g.note && g.note.toLowerCase().includes(q)));
+      if (!matches.length) {
+        document.getElementById("lookup-map-section").classList.add("hidden");
+        res.innerHTML = `<p style="color:var(--danger); margin-top:10px;">No guest found matching "${q}".</p>`;
+        return;
+      }
+      if (!matches.some((m) => m.id === activeLookupGuestId)) activeLookupGuestId = matches[0].id;
+      matches.forEach((g) => {
+        const item = document.createElement("div");
+        item.className = "lookup-result-item" + (g.id === activeLookupGuestId ? " active-result" : "");
+        item.innerHTML = `<div><strong>${g.name}</strong><div style="font-size:0.8rem; color:var(--text-muted);">${g.note || ""}</div></div><div class="lookup-table-badge">${g.tableId ? "Table " + g.tableId : "See Host"}</div>`;
+        item.addEventListener("click", () => { activeLookupGuestId = g.id; renderLookupResults(); });
+        res.appendChild(item);
+      });
+      const ag = matches.find((m) => m.id === activeLookupGuestId);
+      const mapSec = document.getElementById("lookup-map-section");
+      const canvas = document.getElementById("lookup-map-canvas");
+      mapSec.classList.remove("hidden"); canvas.innerHTML = "";
+      state.landmarks.forEach((lm) => {
+        const el = document.createElement("div"); el.className = "lookup-mini-lm";
+        el.style.left = (lm.x / 1120 * 100) + "%"; el.style.top = (lm.y / 820 * 100) + "%";
+        el.style.width = (lm.w / 1120 * 100) + "%"; el.style.height = (lm.h / 820 * 100) + "%";
+        el.textContent = lm.title; canvas.appendChild(el);
+      });
+      state.tables.forEach((t) => {
+        const el = document.createElement("div");
+        el.className = "lookup-mini-table" + (ag.tableId === t.id ? " target-table" : "");
+        el.style.left = ((t.x + 33) / 1120 * 100) + "%"; el.style.top = ((t.y + 33) / 820 * 100) + "%";
+        el.style.width = "26px"; el.style.height = "26px"; el.textContent = String(t.id);
+        canvas.appendChild(el);
+      });
+    }
+
+    function renderAll() {
+      const seated = state.guests.filter((g) => g.tableId !== null).length;
+      const cap = state.tables.length * SEATS_PER_TABLE;
+      document.getElementById("stat-total").textContent = state.guests.length;
+      document.getElementById("stat-seated").textContent = seated;
+      document.getElementById("stat-unassigned").textContent = state.guests.length - seated;
+      document.getElementById("stat-open").textContent = `${Math.max(0, cap - seated)} / ${cap}`;
+      document.getElementById("stat-tables").textContent = `${new Set(state.guests.filter((g) => g.tableId !== null).map((g) => g.tableId)).size} / ${state.tables.length}`;
+      document.getElementById("unassigned-count").textContent = state.guests.length - seated;
+      populateTableDropdowns();
+      const list = document.getElementById("unassigned-list"); list.innerHTML = "";
+      state.guests.filter((g) => g.tableId === null && matchesFilters(g)).forEach((g) => list.appendChild(createGuestChip(g, false)));
+      const bar = document.getElementById("bulk-select-bar");
+      bar.classList.toggle("hidden", selectedGuestIds.size === 0);
+      document.getElementById("bulk-selected-count").textContent = `${selectedGuestIds.size} selected`;
+      renderTablesGrid();
+      if (activeMode === "floorplan") renderFloorPlan();
+      if (activeMode === "lookup") renderLookupResults();
+    }
+
+    function switchMode(mode) {
+      activeMode = mode;
+      ["planner", "floorplan", "lookup"].forEach((m) => document.getElementById("btn-mode-" + m).classList.toggle("active", mode === m));
+      document.getElementById("view-planner").classList.toggle("hidden", mode === "lookup");
+      document.getElementById("view-lookup").classList.toggle("hidden", mode !== "lookup");
+      document.getElementById("subview-grid").classList.toggle("hidden", mode !== "planner");
+      document.getElementById("subview-floorplan").classList.toggle("hidden", mode !== "floorplan");
+      renderAll();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-mode-planner").addEventListener("click", () => switchMode("planner"));
+      document.getElementById("btn-mode-floorplan").addEventListener("click", () => switchMode("floorplan"));
+      document.getElementById("btn-mode-lookup").addEventListener("click", () => switchMode("lookup"));
+      document.getElementById("btn-undo").addEventListener("click", performUndo);
+      document.getElementById("search-input").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderAll(); });
+      document.getElementById("filter-circle").addEventListener("change", (e) => { circleFilter = e.target.value; renderAll(); });
+      document.getElementById("lookup-search").addEventListener("input", renderLookupResults);
+
+      document.getElementById("quick-add-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("add-name").value.trim();
+        if (!name) return;
+        pushUndoSnapshot();
+        state.guests.unshift({
+          id: uid(), name, circle: document.getElementById("add-circle").value,
+          tableId: document.getElementById("add-table").value ? Number(document.getElementById("add-table").value) : null,
+          note: document.getElementById("add-note").value.trim()
+        });
+        document.getElementById("add-name").value = ""; document.getElementById("add-note").value = "";
+        saveState(); renderAll(); showToast(`Added ${name}`);
+      });
+
+      document.getElementById("btn-add-table-main").addEventListener("click", () => {
+        pushUndoSnapshot(); const id = state.tables.length + 1;
+        state.tables.push({ id, label: "", x: 60 + ((id - 1) % 10) * 102, y: 175 + Math.floor((id - 1) / 10) * 94 });
+        saveState(); renderAll(); showToast(`Added Table ${id}`);
+      });
+
+      document.getElementById("btn-bulk-paste").addEventListener("click", () => document.getElementById("modal-bulk").classList.remove("hidden"));
+      ["btn-close-bulk", "btn-cancel-bulk"].forEach((id) => document.getElementById(id).addEventListener("click", () => document.getElementById("modal-bulk").classList.add("hidden")));
+      document.getElementById("btn-confirm-bulk").addEventListener("click", () => {
+        const lines = document.getElementById("bulk-textarea").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        pushUndoSnapshot();
+        const c = document.getElementById("bulk-circle").value;
+        lines.forEach((l) => {
+          const p = l.split(",").map((x) => x.trim());
+          const tn = parseInt(p[1], 10);
+          state.guests.push({ id: uid(), name: p[0], circle: c, tableId: !isNaN(tn) ? tn : null, note: p.slice(!isNaN(tn) ? 2 : 1).join(", ") });
+        });
+        document.getElementById("modal-bulk").classList.add("hidden"); saveState(); renderAll();
+      });
+
+      ["btn-close-swap", "btn-cancel-swap"].forEach((id) => document.getElementById(id).addEventListener("click", () => document.getElementById("modal-swap").classList.add("hidden")));
+      document.getElementById("btn-confirm-swap").addEventListener("click", () => {
+        const tId = Number(document.getElementById("swap-target-table").value);
+        pushUndoSnapshot();
+        const sTbl = state.tables.find((t) => t.id === swapSourceTableId);
+        const tTbl = state.tables.find((t) => t.id === tId);
+        const tmp = sTbl.label; sTbl.label = tTbl.label; tTbl.label = tmp;
+        state.guests.forEach((g) => { if (g.tableId === swapSourceTableId) g.tableId = tId; else if (g.tableId === tId) g.tableId = swapSourceTableId; });
+        document.getElementById("modal-swap").classList.add("hidden"); saveState(); renderAll(); showToast(`Swapped Table ${swapSourceTableId} ⇄ Table ${tId}`);
+      });
+      document.getElementById("btn-move-guests-only").addEventListener("click", () => {
+        const tId = Number(document.getElementById("swap-target-table").value);
+        pushUndoSnapshot();
+        state.guests.forEach((g) => { if (g.tableId === swapSourceTableId) g.tableId = tId; });
+        document.getElementById("modal-swap").classList.add("hidden"); saveState(); renderAll(); showToast(`Moved guests to Table ${tId}`);
+      });
+
+      ["btn-close-edit", "btn-cancel-edit"].forEach((id) => document.getElementById(id).addEventListener("click", () => document.getElementById("modal-edit").classList.add("hidden")));
+      document.getElementById("btn-save-edit").addEventListener("click", () => {
+        const g = state.guests.find((x) => x.id === document.getElementById("edit-id").value);
+        if (!g) return;
+        pushUndoSnapshot();
+        g.name = document.getElementById("edit-name").value.trim() || g.name;
+        g.circle = document.getElementById("edit-circle").value;
+        g.tableId = document.getElementById("edit-table").value ? Number(document.getElementById("edit-table").value) : null;
+        g.note = document.getElementById("edit-note").value.trim();
+        document.getElementById("modal-edit").classList.add("hidden"); saveState(); renderAll();
+      });
+      document.getElementById("btn-delete-guest").addEventListener("click", () => {
+        pushUndoSnapshot();
+        state.guests = state.guests.filter((g) => g.id !== document.getElementById("edit-id").value);
+        document.getElementById("modal-edit").classList.add("hidden"); saveState(); renderAll();
+      });
+
+      document.getElementById("btn-share-link").addEventListener("click", () => {
+        document.getElementById("live-room-url-input").value = window.location.href.split("#")[0];
+        document.getElementById("modal-share").classList.remove("hidden");
+      });
+      ["btn-close-share", "btn-done-share"].forEach((id) => document.getElementById(id).addEventListener("click", () => document.getElementById("modal-share").classList.add("hidden")));
+      document.getElementById("btn-copy-live-room").addEventListener("click", () => {
+        const i = document.getElementById("live-room-url-input"); i.select(); document.execCommand("copy"); showToast("Copied!");
+      });
+
+      document.getElementById("btn-clear-all").addEventListener("click", () => {
+        openConfirmModal("Clear All Guests?", "Remove all guests?", () => { pushUndoSnapshot(); state.guests = []; saveState(); renderAll(); });
+      });
+      ["btn-close-confirm", "btn-cancel-confirm"].forEach((id) => document.getElementById(id).addEventListener("click", () => document.getElementById("modal-confirm").classList.add("hidden")));
+
+      renderAll();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
