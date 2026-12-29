@@ -1,0 +1,92 @@
+<!-- ... existing code ... -->
+    .seat-slots .guest-chip {
+      padding: 8px 8px 6px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 6px;
+      align-items: start;
+      overflow: hidden;
+    }
+
+    .seat-slots .guest-check {
+      margin-top: 2px;
+    }
+
+    .seat-slots .guest-info {
+      min-width: 0;
+    }
+
+    .seat-slots .guest-name {
+      font-size: 0.81rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seat-slots .guest-chip > div:last-child {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(220, 213, 199, 0.55);
+      min-width: 0;
+    }
+
+    .seat-slots .quick-table-select {
+      flex: 1;
+      max-width: 68px;
+      min-width: 0;
+    }
+
+    .open-seat-slot {
+      border: 1px dashed #b6cbe0;
+<!-- ... existing code ... -->
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .planner-layout > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 960px) {
+      .planner-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+<!-- ... existing code ... -->
+    .quick-add-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-add-row .select,
+    .quick-add-row .input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .unassigned-list {
+<!-- ... existing code ... -->
+      const matches = state.guests.filter((g) =>
+        g.name.toLowerCase().includes(q) ||
+        (g.note && g.note.toLowerCase().includes(q))
+      );
+      if (matches.length === 0) {
+<!-- ... existing code ... -->
